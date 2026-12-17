@@ -1,0 +1,59 @@
+/user ssh-keys add user=admin key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUGvW0fUY+GipV4AwKymxRiSGuvYQyaTJUbgLrYw8gO"
+
+/interface list
+add name=WAN
+add name=LAN
+
+/interface list member
+{% for lan_port_name, lan_port_data in config.lan_ports.items() %}
+add interface={{ lan_port_name }} list=LAN comment={{ lan_port_data.name }}
+{% endfor %}
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+add interface={{ wan_port_name }} list=WAN comment={{ wan_port_data.name }}
+{% endfor %}
+
+/ip address
+{% for lan_port_name, lan_port_data in config.lan_ports.items() %}
+{% for network in lan_port_data.networks %}
+add address={{ network.ipv4_subnet.network_address + 1 }}/24 interface={{ lan_port_name }} comment={{ lan_port_data.name }}
+{% endfor %}
+{% endfor %}
+
+/ip firewall address-list
+{% for network_name, network_data in config.networks.items() %}
+{% for ipv4_subnet_name, ipv4_subnet_data in network_data.ipv4_subnets.items() %}
+add list={{ ipv4_subnet_name }} address={{ ipv4_subnet_data }}
+{% endfor %}
+{% endfor %}
+
+/ip settings
+set rp-filter=no
+
+/routing table
+add name=only_{{ config.uplinks["LANDLINE"].name }} fib
+add name=only_{{ config.uplinks["VSATDISH"].name }} fib
+
+/ip route
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+add dst-address={{ wan_port_data.health_check_target }}/32 gateway={{ wan_port_name }} comment={{ wan_port_data.name }}_health_check_default
+add dst-address={{ wan_port_data.health_check_target }}/32 blackhole distance=250 comment={{ wan_port_data.name }}_health_check_blackhole
+{% endfor %}
+
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+add dst-address=0.0.0.0/0 gateway={{ wan_port_name }} distance=1 comment={{ wan_port_data.name }}_default disabled=yes
+{% endfor %}
+
+/ip dhcp-client
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+add interface={{ wan_port_name }} add-default-route=no use-peer-dns=no use-peer-ntp=no comment={{ wan_port_name }} script="{% script %}
+:if ($bound=1) do={
+  /ip route set [find where comment~"^{{ wan_port_data.name }}_"] gateway=($"gateway-address%{{ wan_port_name }}")
+}
+{% endscript %}"
+{% endfor %}
+
+/tool netwatch
+
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+add type=icmp host={{ wan_port_data.health_check_target }} interval=15s packet-count=5 packet-interval=100ms packet-size=64 startup-delay=15s timeout=5s ttl=1 comment={{ wan_port_data.name }}_health_check test-script="" down-script="" up-script="" 
+{% endfor %}

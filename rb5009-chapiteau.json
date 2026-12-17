@@ -1,0 +1,90 @@
+{
+    "ipv4_base_address": "172.22.0.0",
+    "ipv4_subnets": {
+        "UPLINK_BOTH": "0/25",
+        "UPLINK_WAN1": "128/27",
+        "UPLINK_WAN2": "160/27",
+        "UPLINK_NONE": "192/27"
+    },
+    "ipv4_dhcp_pool_lower": 32,
+    "ipv4_dhcp_pool_upper": 127,
+    "networks": {
+        "MANAGEMENT": 10,
+        "GUEST": 200,
+        "FAMILY_01": 210,
+        "FAMILY_02": 220,
+        "FAMILY_03": 230
+    },
+    "ports": {
+        "ether1": {
+            "type": "LAN",
+            "name": "ACCESS_200",
+            "vlans": [
+                200
+            ]
+        },
+        "ether2": {
+            "type": "LAN",
+            "name": "ACCESS_210",
+            "vlans": [
+                210
+            ]
+        },
+        "ether3": {
+            "type": "LAN",
+            "name": "ACCESS_220",
+            "vlans": [
+                220
+            ]
+        },
+        "ether4": {
+            "type": "LAN",
+            "name": "ACCESS_230",
+            "vlans": [
+                230
+            ]
+        },
+        "ether5": {
+            "type": "WAN",
+            "name": "HERETNET",
+            "mode": "LANDLINE",
+            "upload_speed": 100,
+            "download_speed": 100,
+            "health_check_target": "217.160.70.42"
+        },
+        "ether6": {
+            "type": "WAN",
+            "name": "STARLINK",
+            "mode": "VSATDISH",
+            "upload_speed": 10,
+            "download_speed": 200,
+            "health_check_target": "213.202.211.221"
+        },
+        "ether7": {
+            "type": "WAN",
+            "name": "MAGTICOM",
+            "mode": "MOBILE5G",
+            "upload_speed": 200,
+            "download_speed": 200,
+            "health_check_target": "81.169.136.222"
+        },
+        "ether8": {
+            "type": "LAN",
+            "name": "ACCESS_10",
+            "vlans": [
+                10
+            ]
+        },
+        "sfp1-sfpplus1": {
+            "type": "LAN",
+            "name": "ACCESS_TRUNK",
+            "vlans": [
+                10,
+                200,
+                210,
+                220,
+                230
+            ]
+        }
+    }
+}
