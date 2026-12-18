@@ -25,7 +25,7 @@ class ScriptExtension(Extension):
     def _process(self, caller):
         content = caller()
         trailing = "\n" if content.endswith("\n") else ""
-        out = "\n".join(line.replace("$", "\\$").replace('"', '\\"') + "\\n\\" for line in content.splitlines()) + trailing
+        out = "\n".join(line.replace("$", "\\$").replace('"', '\\"') + "\\n\\" for line in content.splitlines()) + trailing + "\n"
 
         return Markup(out) if isinstance(content, Markup) else out
 
@@ -36,8 +36,6 @@ environment = Environment(
     loader=FileSystemLoader("."),
     autoescape=False,
     undefined=StrictUndefined,
-    trim_blocks=True,
-    lstrip_blocks=True,
     keep_trailing_newline=True,
     extensions=[ScriptExtension, "jinja2.ext.debug"],
 )

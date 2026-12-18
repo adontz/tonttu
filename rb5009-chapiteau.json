@@ -1,13 +1,16 @@
 {
     "ipv4_base_address": "172.22.0.0",
     "ipv4_subnets": {
-        "UPLINK_BOTH": "0/25",
-        "UPLINK_WAN1": "128/27",
-        "UPLINK_WAN2": "160/27",
-        "UPLINK_NONE": "192/27"
+        "UPLINK_BALANCED": "0/25",
+        "UPLINK_LANDLINE": "128/27",
+        "UPLINK_VSATDISH": "160/27",
+        "UPLINK_ISOLATED": "192/26"
     },
-    "ipv4_dhcp_pool_lower": 32,
-    "ipv4_dhcp_pool_upper": 127,
+    "ipv4_dhcp_pool_ranges": [
+        "32/27",
+        "64/27",
+        "96/27"
+    ],
     "networks": {
         "MANAGEMENT": 10,
         "GUEST": 200,
@@ -75,7 +78,7 @@
                 10
             ]
         },
-        "sfp1-sfpplus1": {
+        "sfp-sfpplus1": {
             "type": "LAN",
             "name": "ACCESS_TRUNK",
             "vlans": [
