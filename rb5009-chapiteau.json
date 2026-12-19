@@ -1,22 +1,81 @@
 {
-    "ipv4_base_address": "172.22.0.0",
-    "ipv4_subnets": {
-        "UPLINK_BALANCED": "0/25",
-        "UPLINK_LANDLINE": "128/27",
-        "UPLINK_VSATDISH": "160/27",
-        "UPLINK_ISOLATED": "192/26"
-    },
-    "ipv4_dhcp_pool_ranges": [
-        "32/27",
-        "64/27",
-        "96/27"
-    ],
-    "networks": {
-        "MANAGEMENT": 10,
-        "GUEST": 200,
-        "FAMILY_01": 210,
-        "FAMILY_02": 220,
-        "FAMILY_03": 230
+    "vlans": {
+        "MANAGEMENT": {
+            "id": 10,
+            "ipv4_subnet": "172.22.10.0/24",
+            "ipv4_subnets": {
+                "UPLINK_BALANCED": "172.22.10.0/25",
+                "UPLINK_LANDLINE": "172.22.10.128/26",
+                "UPLINK_VSATDISH": "172.22.10.192/26"
+            },
+            "ipv4_dhcp_pool_ranges": [
+                "172.22.10.32/27",
+                "172.22.10.64/27",
+                "172.22.10.96/27"
+            ],
+            "ipv4_dhcp_lease": 1440
+        },
+        "GUEST": {
+            "id": 200,
+            "ipv4_subnet": "172.22.200.0/24",
+            "ipv4_subnets": {
+                "UPLINK_LANDLINE": "172.22.200.0/24"
+            },
+            "ipv4_dhcp_pool_ranges": [
+                "172.22.200.32/27",
+                "172.22.200.64/27",
+                "172.22.200.96/27"
+            ],
+            "ipv4_dhcp_lease": 30
+        },
+        "FAMILY_01": {
+            "id": 210,
+            "ipv4_subnet": "172.22.210.0/24",
+            "ipv4_subnets": {
+                "UPLINK_BALANCED": "172.22.210.0/25",
+                "UPLINK_LANDLINE": "172.22.210.128/27",
+                "UPLINK_VSATDISH": "172.22.210.160/27",
+                "UPLINK_ISOLATED": "172.22.210.192/26"
+            },
+            "ipv4_dhcp_pool_ranges": [
+                "172.22.210.32/27",
+                "172.22.210.64/27",
+                "172.22.210.96/27"
+            ],
+            "ipv4_dhcp_lease": 4320
+        },
+        "FAMILY_02": {
+            "id": 220,
+            "ipv4_subnet": "172.22.220.0/24",
+            "ipv4_subnets": {
+                "UPLINK_BALANCED": "172.22.220.0/25",
+                "UPLINK_LANDLINE": "172.22.220.128/27",
+                "UPLINK_VSATDISH": "172.22.220.160/27",
+                "UPLINK_ISOLATED": "172.22.220.192/26"
+            },
+            "ipv4_dhcp_pool_ranges": [
+                "172.22.220.32/27",
+                "172.22.220.64/27",
+                "172.22.220.96/27"
+            ],
+            "ipv4_dhcp_lease": 4320
+        },
+        "FAMILY_03": {
+            "id": 230,
+            "ipv4_subnet": "172.22.230.0/24",
+            "ipv4_subnets": {
+                "UPLINK_BALANCED": "172.22.230.0/25",
+                "UPLINK_LANDLINE": "172.22.230.128/27",
+                "UPLINK_VSATDISH": "172.22.230.160/27",
+                "UPLINK_ISOLATED": "172.22.230.192/26"
+            },
+            "ipv4_dhcp_pool_ranges": [
+                "172.22.230.32/27",
+                "172.22.230.64/27",
+                "172.22.230.96/27"
+            ],
+            "ipv4_dhcp_lease": 4320
+        }
     },
     "ports": {
         "ether1": {
@@ -53,7 +112,9 @@
             "mode": "LANDLINE",
             "upload_speed": 100,
             "download_speed": 100,
-            "health_check_target": "217.160.70.42"
+            "health_check_target": "217.160.70.42",
+            "dst_domains": [],
+            "dst_addresses": []
         },
         "ether6": {
             "type": "WAN",
@@ -61,7 +122,15 @@
             "mode": "VSATDISH",
             "upload_speed": 10,
             "download_speed": 200,
-            "health_check_target": "213.202.211.221"
+            "health_check_target": "213.202.211.221",
+            "dst_domains": [
+                "windowsupdate.com",
+                "update.microsoft.com",
+                "delivery.mp.microsoft.com",
+                "download.microsoft.com",
+                "do.dsp.mp.microsoft.com"
+            ],
+            "dst_addresses": []
         },
         "ether7": {
             "type": "WAN",

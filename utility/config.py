@@ -1,8 +1,12 @@
 from ipaddress import IPv4Address
 from ipaddress import IPv4Network
 from pydantic.dataclasses import dataclass
+from pydantic import Field
 from pydantic import TypeAdapter
+from typing import Literal
 from typing import Optional
+
+UPLINK_TYPE = Literal["UPLINK_BALANCED", "UPLINK_LANDLINE", "UPLINK_VSATDISH", "UPLINK_ISOLATED"]
 
 
 @dataclass
@@ -14,23 +18,32 @@ class ConfigJsonPort:
     upload_speed: Optional[int] = None
     download_speed: Optional[int] = None
     health_check_target: Optional[str] = None
+    dst_domains: list[str] = Field(default_factory=list)
+    dst_addresses: list[IPv4Network] = Field(default_factory=list)
+
+
+@dataclass
+class ConfigJsonVLAN:
+    id: int
+    ipv4_subnet: IPv4Network
+    ipv4_subnets: dict[UPLINK_TYPE, IPv4Network]
+    ipv4_dhcp_pool_ranges: list[IPv4Network]
+    ipv4_dhcp_lease: int
 
 
 @dataclass
 class ConfigJson:
-    ipv4_base_address: str
-    ipv4_subnets: dict[str, str]
-    ipv4_dhcp_pool_ranges: list[str]
-    networks: dict[str, int]
+    vlans: dict[str, ConfigJsonVLAN]
     ports: dict[str, ConfigJsonPort]
 
 
 @dataclass
-class ConfigDataNetwork:
-    vlan: int
+class ConfigDataVLAN:
+    id: int
     ipv4_subnet: IPv4Network
-    ipv4_subnets: dict[str, IPv4Network]
+    ipv4_subnets: dict[UPLINK_TYPE, IPv4Network]
     ipv4_dhcp_pool_ranges: list[IPv4Network]
+    ipv4_dhcp_lease: int
     tagged_ports: list[str]
     untagged_ports: list[str]
 
@@ -39,7 +52,7 @@ class ConfigDataNetwork:
 class ConfigDataLanPort:
     port: str
     name: str
-    networks: list[ConfigDataNetwork]
+    vlans: list[ConfigDataVLAN]
 
 
 @dataclass
@@ -50,12 +63,13 @@ class ConfigDataWanPort:
     upload_speed: int
     download_speed: int
     health_check_target: str
+    dst_domains: list[str]
+    dst_addresses: list[IPv4Network]
 
 
 @dataclass
 class ConfigData:
-    ipv4_network: IPv4Network
-    networks: dict[str, ConfigDataNetwork]
+    vlans: dict[str, ConfigDataVLAN]
     lan_ports: dict[str, ConfigDataLanPort]
     wan_ports: dict[str, ConfigDataWanPort]
     uplinks: dict[str, ConfigDataWanPort]
@@ -65,35 +79,24 @@ def load_config(path: str) -> ConfigData:
     with open(path) as config_file:
         config_json = TypeAdapter(ConfigJson).validate_json(config_file.read())
 
-    ipv4_base_address = IPv4Address(config_json.ipv4_base_address)
-    networks = {}
     vlans = {}
+    vlans_by_id = {}
 
-    for network_name, network_index in config_json.networks.items():
-        network_ipv4_base_address = ipv4_base_address + 256 * network_index
-
-        network_ipv4_dhcp_pool_ranges = []
-
-        for ipv4_dhcp_pool_range in config_json.ipv4_dhcp_pool_ranges:
-            offset, prefix = ipv4_dhcp_pool_range.split("/")
-            network_ipv4_dhcp_pool_ranges.append(IPv4Network(f"{network_ipv4_base_address + int(offset)}/{prefix}"))
-
-        network_subnets = {}
-
-        for subnet_name, subnet_suffix in config_json.ipv4_subnets.items():
-            offset, prefix = subnet_suffix.split("/")
-            network_subnets[subnet_name] = IPv4Network(f"{network_ipv4_base_address + int(offset)}/{prefix}")
-
-        network = ConfigDataNetwork(
-            network_index,
-            IPv4Network(f"{network_ipv4_base_address}/24"),
-            network_subnets,
-            network_ipv4_dhcp_pool_ranges,
+    for vlan_name, vlan_data in config_json.vlans.items():
+        vlan_ipv4_subnet = IPv4Network(vlan_data.ipv4_subnet)
+        vlan_ipv4_subnets = {name: IPv4Network(ipv4_subnet) for name, ipv4_subnet in vlan_data.ipv4_subnets.items()}
+        vlan_ipv4_dhcp_pool_ranges = [IPv4Network(ipv4_dhcp_pool_range) for ipv4_dhcp_pool_range in vlan_data.ipv4_dhcp_pool_ranges]
+        vlan = ConfigDataVLAN(
+            vlan_data.id,
+            vlan_ipv4_subnet,
+            vlan_ipv4_subnets,
+            vlan_ipv4_dhcp_pool_ranges,
+            vlan_data.ipv4_dhcp_lease,
             [],
             [],
         )
-        networks[network_name] = network
-        vlans[network_index] = network
+        vlans[vlan_name] = vlan
+        vlans_by_id[vlan.id] = vlan
 
     lan_ports = {}
     wan_ports = {}
@@ -101,20 +104,30 @@ def load_config(path: str) -> ConfigData:
 
     for port_name, port_json in config_json.ports.items():
         if port_json.type == "LAN":
-            lan_port = ConfigDataLanPort(port_name, port_json.name, [vlans[network_index] for network_index in port_json.vlans])
+            lan_port = ConfigDataLanPort(port_name, port_json.name, [vlans_by_id[network_index] for network_index in port_json.vlans])
             lan_ports[port_name] = lan_port
 
-            if len(lan_port.networks) == 1:
-                for network in lan_port.networks:
+            if len(lan_port.vlans) == 1:
+                for network in lan_port.vlans:
                     network.untagged_ports.append(port_name)
             else:
-                for network in lan_port.networks:
+                for network in lan_port.vlans:
                     network.tagged_ports.append(port_name)
         elif port_json.type == "WAN":
+            if port_json.mode not in ("LANDLINE", "VSATDISH") and (port_json.dst_domains or port_json.dst_addresses):
+                raise ValueError(f"{port_name}: dst_domains/dst_addresses are only supported for LANDLINE and VSATDISH uplinks")
+
             wan_port = ConfigDataWanPort(
-                port_name, port_json.mode, port_json.name, port_json.upload_speed, port_json.download_speed, port_json.health_check_target
+                port_name,
+                port_json.mode,
+                port_json.name,
+                port_json.upload_speed,
+                port_json.download_speed,
+                port_json.health_check_target,
+                port_json.dst_domains,
+                port_json.dst_addresses,
             )
             wan_ports[port_name] = wan_port
             uplinks[wan_port.mode] = wan_port
 
-    return ConfigData(IPv4Network(config_json.ipv4_base_address + "/16"), networks, lan_ports, wan_ports, uplinks)
+    return ConfigData(vlans, lan_ports, wan_ports, uplinks)
