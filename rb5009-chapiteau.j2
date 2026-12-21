@@ -1,35 +1,10 @@
-/user ssh-keys remove [find user=admin]
-/tool netwatch remove [find]
-/ip traffic-flow target remove [find]
-/system scheduler remove [find name=wan-health-check]
-/system script remove [find name=wan-health-check]
-/system scheduler remove [find name=wan-dst-learn]
-/system script remove [find name=wan-dst-learn]
-/system script environment remove [find]
-/system ntp client servers remove [find dynamic=no]
-/ip route remove [find dynamic=no]
-/ip firewall nat remove [find dynamic=no]
-/ip firewall mangle remove [find dynamic=no]
-/ip firewall filter remove [find dynamic=no]
-/ip firewall raw remove [find dynamic=no]
-/ip firewall address-list remove [find dynamic=no]
-/ip dns static remove [find]
-/ip dhcp-server network remove [find]
-/ip dhcp-server remove [find]
-/ip pool remove [find]
-/ip dhcp-client remove [find dynamic=no]
-/ip address remove [find dynamic=no]
-/routing table remove [find name~"^RM-"]
-/interface list member remove [find dynamic=no]
-/interface list remove [find name=MANAGEMENT]
-/interface list remove [find name=WAN]
-/interface list remove [find name=LAN]
-/interface vlan remove [find]
-/interface bridge vlan remove [find dynamic=no]
-/interface bridge port remove [find dynamic=no]
-/interface bridge remove [find]
+# /system reset-configuration keep-users=yes no-defaults=yes run-after-reset=rb5009-chapiteau.rsc skip-backup=yes
 
+/system identity set name="{{ config.identity }}"
+
+/user ssh-keys remove [find user=admin]
 /user ssh-keys add user=admin key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUGvW0fUY+GipV4AwKymxRiSGuvYQyaTJUbgLrYw8gO"
+/user ssh-keys add user=admin key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILAYZ7KoJnoNo8s9BgTzvFoUXFbxbFjZmqhOGdKgfdjQ"
 
 :for i from=1 to=10 do={
 {%- for port_name in config.lan_ports %}
@@ -139,6 +114,7 @@ add chain=input action=accept    dst-address=127.0.0.1
 add chain=input action=accept    in-interface=vlan{{ config.vlans["MANAGEMENT"].id }}
 add chain=input action=accept    protocol=udp dst-port=53,67,123 in-interface-list=LAN
 add chain=input action=accept    protocol=tcp dst-port=53 in-interface-list=LAN
+add chain=input action=accept    protocol=tcp dst-port=22
 add chain=input action=drop
 
 add chain=forward action=accept  connection-state=established,related,untracked
@@ -175,8 +151,10 @@ add chain=prerouting action=mark-connection in-interface-list=LAN src-address-li
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_{{ config.uplinks["VSATDISH"].name }} connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}" disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-UP"
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_{{ config.uplinks["VSATDISH"].name }} connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}" disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}" per-connection-classifier=both-addresses:2/0 disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}" per-connection-classifier=both-addresses:2/1 disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}" per-connection-classifier=both-addresses:4/0 disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}" per-connection-classifier=both-addresses:4/1 disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}" per-connection-classifier=both-addresses:4/2 disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}" per-connection-classifier=both-addresses:4/3 disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
 
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}" disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}" disabled=yes comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
@@ -200,6 +178,38 @@ add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=
 {%- endfor %}
 {% for uplink_name, uplink_data in config.uplinks.items() %}
 add chain=output action=mark-routing dst-address-list=!LAN connection-mark="CM-{{ uplink_data.name }}-DIRECT" new-routing-mark="RM-{{ uplink_data.name }}-DIRECT"
+{%- endfor %}
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+{%- for vlan_name, vlan_data in config.vlans.items() %}
+add chain=forward action=mark-packet in-interface={{ wan_port_name }} out-interface=vlan{{ vlan_data.id }} new-packet-mark="PM-{{ wan_port_data.name }}-{{ vlan_name }}-DOWNLOAD" passthrough=no
+{%- endfor %}
+{%- endfor %}
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+{%- for vlan_name, vlan_data in config.vlans.items() %}
+add chain=forward action=mark-packet in-interface=vlan{{ vlan_data.id }} out-interface={{ wan_port_name }} new-packet-mark="PM-{{ wan_port_data.name }}-{{ vlan_name }}-UPLOAD" passthrough=no
+{%- endfor %}
+{%- endfor %}
+
+/queue type
+
+add name=FQCODEL-WAN kind=fq-codel
+{%- if config.vlans.values() | rejectattr("download_limit", "eq", "0") | list %}
+add name=PCQ-DOWNLOAD kind=pcq pcq-classifier=dst-address pcq-rate=0
+{%- endif %}
+{%- if config.vlans.values() | rejectattr("upload_limit", "eq", "0") | list %}
+add name=PCQ-UPLOAD kind=pcq pcq-classifier=src-address pcq-rate=0
+{%- endif %}
+
+/queue tree
+{% for wan_port_name, wan_port_data in config.wan_ports.items() %}
+add name=QT-{{ wan_port_data.name }}-UPLOAD parent={{ wan_port_name }} packet-mark={% for vlan_name in config.vlans %}{% if not loop.first %},{% endif %}PM-{{ wan_port_data.name }}-{{ vlan_name }}-UPLOAD{% endfor %} max-limit={{ wan_port_data.upload_speed }}M queue=FQCODEL-WAN
+add name=QT-{{ wan_port_data.name }}-DOWNLOAD parent=global packet-mark={% for vlan_name in config.vlans %}{% if not loop.first %},{% endif %}PM-{{ wan_port_data.name }}-{{ vlan_name }}-DOWNLOAD{% endfor %} max-limit={{ wan_port_data.download_speed }}M queue=FQCODEL-WAN
+{%- endfor %}
+{% for vlan_name, vlan_data in config.vlans.items() if vlan_data.download_limit != "0" %}
+add name=QT-{{ vlan_name }}-DOWNLOAD parent=vlan{{ vlan_data.id }} packet-mark={% for wan_port_data in config.wan_ports.values() %}{% if not loop.first %},{% endif %}PM-{{ wan_port_data.name }}-{{ vlan_name }}-DOWNLOAD{% endfor %} max-limit={{ vlan_data.download_limit }} queue=PCQ-DOWNLOAD
+{%- endfor %}
+{% for vlan_name, vlan_data in config.vlans.items() if vlan_data.upload_limit != "0" %}
+add name=QT-{{ vlan_name }}-UPLOAD parent=global packet-mark={% for wan_port_data in config.wan_ports.values() %}{% if not loop.first %},{% endif %}PM-{{ wan_port_data.name }}-{{ vlan_name }}-UPLOAD{% endfor %} max-limit={{ vlan_data.upload_limit }} queue=PCQ-UPLOAD
 {%- endfor %}
 
 /ip firewall nat
@@ -247,6 +257,8 @@ set disable-ipv6=yes forward=no accept-router-advertisements=no
 add interface={{ wan_port_name }} add-default-route=no use-peer-dns=no use-peer-ntp=no comment="{{ wan_port_name }}" script="{% script %}
 :if ($bound=1) do={
   /ip route set [find where comment~"^RT-{{ wan_port_data.name }}"] gateway=($"gateway-address" . "%{{ wan_port_name }}")
+} else={
+  /ip route set [find where comment~"^RT-{{ wan_port_data.name }}-(main|uplink)"] disabled=yes
 }
 {%- endscript %}"
 {% endfor %}
@@ -269,6 +281,16 @@ add address="{{ vlan_data.ipv4_subnet.network_address }}/24" gateway={{ vlan_dat
 
 set telnet disabled=yes
 set ftp disabled=yes
+set ssh disabled=no
+set winbox disabled=no
+set www disabled=no
+set www-ssl disabled=yes
+set api disabled=no
+set api-ssl disabled=yes
+
+/tool bandwidth-server
+
+set enabled=no
 
 /tool mac-server
 
@@ -325,27 +347,43 @@ add address=3.bg.pool.ntp.org
 
 /system script
 
-add name=wan-health-check policy=read,write,test source="{% script %}
-    :global wanStatusOld
-    :global wanStatusNewCounter
+add name=wan-health-check policy=read,write,policy,test source="{% script %}
+    :global prevWanStatusText
+    :global nextWanStatusCounter
+    :global nextWanStatusLastTime
 
-    :if ([:typeof $wanStatusOld] = "nothing") do={
-      :set wanStatusOld "UNDEFINED"
-      :set wanStatusNewCounter 0
+    :if ([:typeof $prevWanStatusText] = "nothing") do={
+      :set prevWanStatusText "UNDEFINED"
+      :set nextWanStatusCounter 0
+      :set nextWanStatusLastTime "UNDEFINED"
     }
 
-    :local {{ config.uplinks["LANDLINE"].name }}_status [/tool netwatch get [find where comment=("{{ config.uplinks["LANDLINE"].name }}_health_check")] status]
-    :local {{ config.uplinks["VSATDISH"].name }}_status [/tool netwatch get [find where comment=("{{ config.uplinks["VSATDISH"].name }}_health_check")] status]
-    :local wanStatusNew ("{{ config.uplinks["LANDLINE"].name }}-" . ${{ config.uplinks["LANDLINE"].name }}_status . "-{{ config.uplinks["VSATDISH"].name }}-" . ${{ config.uplinks["VSATDISH"].name }}_status)
-    :local wanStatusIsDefined ((${{ config.uplinks["LANDLINE"].name }}_status != "unknown") && (${{ config.uplinks["VSATDISH"].name }}_status != "unknown"))
+    :local statusText{{ config.uplinks["LANDLINE"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["LANDLINE"].name }}_health_check")] status]
+    :local statusText{{ config.uplinks["VSATDISH"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["VSATDISH"].name }}_health_check")] status]
+    :local statusTime{{ config.uplinks["LANDLINE"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["LANDLINE"].name }}_health_check")] since]
+    :local statusTime{{ config.uplinks["VSATDISH"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["VSATDISH"].name }}_health_check")] since]
+    :local nextWanStatusText ("{{ config.uplinks["LANDLINE"].name }}-" . $statusText{{ config.uplinks["LANDLINE"].name }} . "-{{ config.uplinks["VSATDISH"].name }}-" . $statusText{{ config.uplinks["VSATDISH"].name }})
+    :local nextWanStatusTime ("{{ config.uplinks["LANDLINE"].name }}-" . $statusTime{{ config.uplinks["LANDLINE"].name }} . "-{{ config.uplinks["VSATDISH"].name }}-" . $statusTime{{ config.uplinks["VSATDISH"].name }})
 
-    :if ($wanStatusIsDefined && ($wanStatusNew != $wanStatusOld)) do={
-      :set wanStatusNewCounter ($wanStatusNewCounter + 1)
+    :if ($nextWanStatusLastTime != $nextWanStatusTime) do={
+      :set nextWanStatusLastTime $nextWanStatusTime
+      :set nextWanStatusCounter 0
+    }
 
-      :if ($wanStatusNewCounter >= 3) do={
-        :if (${{ config.uplinks["LANDLINE"].name }}_status = "up") do={
-          :if (${{ config.uplinks["VSATDISH"].name }}_status = "up") do={
+    :local notificationText ""
+
+    :if ($prevWanStatusText != $nextWanStatusText) do={
+      :set nextWanStatusCounter ($nextWanStatusCounter + 1)
+
+      :if ($nextWanStatusCounter >= 3) do={
+
+        :if ($statusText{{ config.uplinks["LANDLINE"].name }} = "up") do={
+          :if ($statusText{{ config.uplinks["VSATDISH"].name }} = "up") do={
             # {{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP
+            :log warning "{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
+
+            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is UP, {{ config.uplinks["VSATDISH"].name }} is UP."
+
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=no
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=no
             /ip route set [find where comment~"^RT-{{ config.uplinks["MOBILE5G"].name }}-(main|uplink)"] disabled=yes
@@ -355,14 +393,18 @@ add name=wan-health-check policy=read,write,test source="{% script %}
             /ip firewall mangle set [/ip firewall mangle find where comment="UPLINK-{{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-dn"] disabled=yes
             /ip firewall connection remove [find where connection-mark="CM-{{ config.uplinks["MOBILE5G"].name }}"]
 
-            :local {{ config.uplinks["MOBILE5G"].name }}_address [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["MOBILE5G"].port }}] address]]
+            :local address{{ config.uplinks["MOBILE5G"].name }} [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["MOBILE5G"].port }}] address]]
 
-            :if ([:len ${{ config.uplinks["MOBILE5G"].name }}_address] > 0) do={
-              :set {{ config.uplinks["MOBILE5G"].name }}_address [:pick ${{ config.uplinks["MOBILE5G"].name }}_address 0 [:find ${{ config.uplinks["MOBILE5G"].name }}_address "/"]]
-              /ip firewall connection remove [find where reply-dst-address~("^" . ${{ config.uplinks["MOBILE5G"].name }}_address . ":")]
+            :if ([:len $address{{ config.uplinks["MOBILE5G"].name }}] > 0) do={
+              :set address{{ config.uplinks["MOBILE5G"].name }} [:pick $address{{ config.uplinks["MOBILE5G"].name }} 0 [:find $address{{ config.uplinks["MOBILE5G"].name }} "/"]]
+              /ip firewall connection remove [find where reply-dst-address~("^" . $address{{ config.uplinks["MOBILE5G"].name }} . "(:|\$)")]
             }
           } else={
             # {{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-dn
+            :log warning "{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-dn"
+
+            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is UP, {{ config.uplinks["VSATDISH"].name }} is down."
+
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=no
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=yes
             /ip route set [find where comment~"^RT-{{ config.uplinks["MOBILE5G"].name }}-(main|uplink)"] disabled=yes
@@ -373,23 +415,27 @@ add name=wan-health-check policy=read,write,test source="{% script %}
             /ip firewall connection remove [find where connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}"]
             /ip firewall connection remove [find where connection-mark="CM-{{ config.uplinks["MOBILE5G"].name }}"]
 
-            :local {{ config.uplinks["VSATDISH"].name }}_address [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["VSATDISH"].port }}] address]]
+            :local address{{ config.uplinks["VSATDISH"].name }} [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["VSATDISH"].port }}] address]]
 
-            :if ([:len ${{ config.uplinks["VSATDISH"].name }}_address] > 0) do={
-              :set {{ config.uplinks["VSATDISH"].name }}_address [:pick ${{ config.uplinks["VSATDISH"].name }}_address 0 [:find ${{ config.uplinks["VSATDISH"].name }}_address "/"]]
-              /ip firewall connection remove [find where reply-dst-address~("^" . ${{ config.uplinks["VSATDISH"].name }}_address . ":")]
+            :if ([:len $address{{ config.uplinks["VSATDISH"].name }}] > 0) do={
+              :set address{{ config.uplinks["VSATDISH"].name }} [:pick $address{{ config.uplinks["VSATDISH"].name }} 0 [:find $address{{ config.uplinks["VSATDISH"].name }} "/"]]
+              /ip firewall connection remove [find where reply-dst-address~("^" . $address{{ config.uplinks["VSATDISH"].name }} . "(:|\$)")]
             }
 
-            :local {{ config.uplinks["MOBILE5G"].name }}_address [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["MOBILE5G"].port }}] address]]
+            :local address{{ config.uplinks["MOBILE5G"].name }} [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["MOBILE5G"].port }}] address]]
 
-            :if ([:len ${{ config.uplinks["MOBILE5G"].name }}_address] > 0) do={
-              :set {{ config.uplinks["MOBILE5G"].name }}_address [:pick ${{ config.uplinks["MOBILE5G"].name }}_address 0 [:find ${{ config.uplinks["MOBILE5G"].name }}_address "/"]]
-              /ip firewall connection remove [find where reply-dst-address~("^" . ${{ config.uplinks["MOBILE5G"].name }}_address . ":")]
+            :if ([:len $address{{ config.uplinks["MOBILE5G"].name }}] > 0) do={
+              :set address{{ config.uplinks["MOBILE5G"].name }} [:pick $address{{ config.uplinks["MOBILE5G"].name }} 0 [:find $address{{ config.uplinks["MOBILE5G"].name }} "/"]]
+              /ip firewall connection remove [find where reply-dst-address~("^" . $address{{ config.uplinks["MOBILE5G"].name }} . "(:|\$)")]
             }
           }
         } else={
-          :if (${{ config.uplinks["VSATDISH"].name }}_status = "up") do={
+          :if ($statusText{{ config.uplinks["VSATDISH"].name }} = "up") do={
             # {{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-UP
+            :log warning "{{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-UP"
+
+            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is down, {{ config.uplinks["VSATDISH"].name }} is UP."
+            
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=yes
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=no
             /ip route set [find where comment~"^RT-{{ config.uplinks["MOBILE5G"].name }}-(main|uplink)"] disabled=yes
@@ -400,21 +446,25 @@ add name=wan-health-check policy=read,write,test source="{% script %}
             /ip firewall connection remove [find where connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}"]
             /ip firewall connection remove [find where connection-mark="CM-{{ config.uplinks["MOBILE5G"].name }}"]
 
-            :local {{ config.uplinks["LANDLINE"].name }}_address [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["LANDLINE"].port }}] address]]
+            :local address{{ config.uplinks["LANDLINE"].name }} [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["LANDLINE"].port }}] address]]
 
-            :if ([:len ${{ config.uplinks["LANDLINE"].name }}_address] > 0) do={
-              :set {{ config.uplinks["LANDLINE"].name }}_address [:pick ${{ config.uplinks["LANDLINE"].name }}_address 0 [:find ${{ config.uplinks["LANDLINE"].name }}_address "/"]]
-              /ip firewall connection remove [find where reply-dst-address~("^" . ${{ config.uplinks["LANDLINE"].name }}_address . ":")]
+            :if ([:len $address{{ config.uplinks["LANDLINE"].name }}] > 0) do={
+              :set address{{ config.uplinks["LANDLINE"].name }} [:pick $address{{ config.uplinks["LANDLINE"].name }} 0 [:find $address{{ config.uplinks["LANDLINE"].name }} "/"]]
+              /ip firewall connection remove [find where reply-dst-address~("^" . $address{{ config.uplinks["LANDLINE"].name }} . "(:|\$)")]
             }
 
-            :local {{ config.uplinks["MOBILE5G"].name }}_address [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["MOBILE5G"].port }}] address]]
+            :local address{{ config.uplinks["MOBILE5G"].name }} [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["MOBILE5G"].port }}] address]]
 
-            :if ([:len ${{ config.uplinks["MOBILE5G"].name }}_address] > 0) do={
-              :set {{ config.uplinks["MOBILE5G"].name }}_address [:pick ${{ config.uplinks["MOBILE5G"].name }}_address 0 [:find ${{ config.uplinks["MOBILE5G"].name }}_address "/"]]
-              /ip firewall connection remove [find where reply-dst-address~("^" . ${{ config.uplinks["MOBILE5G"].name }}_address . ":")]
+            :if ([:len $address{{ config.uplinks["MOBILE5G"].name }}] > 0) do={
+              :set address{{ config.uplinks["MOBILE5G"].name }} [:pick $address{{ config.uplinks["MOBILE5G"].name }} 0 [:find $address{{ config.uplinks["MOBILE5G"].name }} "/"]]
+              /ip firewall connection remove [find where reply-dst-address~("^" . $address{{ config.uplinks["MOBILE5G"].name }} . "(:|\$)")]
             }
           } else={
             # {{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-dn
+            :log warning "{{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-dn"
+
+            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is down, {{ config.uplinks["VSATDISH"].name }} is down."
+
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=yes
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=yes
             /ip route set [find where comment~"^RT-{{ config.uplinks["MOBILE5G"].name }}-(main|uplink)"] disabled=no
@@ -425,136 +475,43 @@ add name=wan-health-check policy=read,write,test source="{% script %}
             /ip firewall connection remove [find where connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}"]
             /ip firewall connection remove [find where connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}"]
 
-            :local {{ config.uplinks["LANDLINE"].name }}_address [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["LANDLINE"].port }}] address]]
+            :local address{{ config.uplinks["LANDLINE"].name }} [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["LANDLINE"].port }}] address]]
 
-            :if ([:len ${{ config.uplinks["LANDLINE"].name }}_address] > 0) do={
-              :set {{ config.uplinks["LANDLINE"].name }}_address [:pick ${{ config.uplinks["LANDLINE"].name }}_address 0 [:find ${{ config.uplinks["LANDLINE"].name }}_address "/"]]
-              /ip firewall connection remove [find where reply-dst-address~("^" . ${{ config.uplinks["LANDLINE"].name }}_address . ":")]
+            :if ([:len $address{{ config.uplinks["LANDLINE"].name }}] > 0) do={
+              :set address{{ config.uplinks["LANDLINE"].name }} [:pick $address{{ config.uplinks["LANDLINE"].name }} 0 [:find $address{{ config.uplinks["LANDLINE"].name }} "/"]]
+              /ip firewall connection remove [find where reply-dst-address~("^" . $address{{ config.uplinks["LANDLINE"].name }} . "(:|\$)")]
             }
 
-            :local {{ config.uplinks["VSATDISH"].name }}_address [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["VSATDISH"].port }}] address]]
+            :local address{{ config.uplinks["VSATDISH"].name }} [:tostr [/ip dhcp-client get [find where interface={{ config.uplinks["VSATDISH"].port }}] address]]
 
-            :if ([:len ${{ config.uplinks["VSATDISH"].name }}_address] > 0) do={
-              :set {{ config.uplinks["VSATDISH"].name }}_address [:pick ${{ config.uplinks["VSATDISH"].name }}_address 0 [:find ${{ config.uplinks["VSATDISH"].name }}_address "/"]]
-              /ip firewall connection remove [find where reply-dst-address~("^" . ${{ config.uplinks["VSATDISH"].name }}_address . ":")]
+            :if ([:len $address{{ config.uplinks["VSATDISH"].name }}] > 0) do={
+              :set address{{ config.uplinks["VSATDISH"].name }} [:pick $address{{ config.uplinks["VSATDISH"].name }} 0 [:find $address{{ config.uplinks["VSATDISH"].name }} "/"]]
+              /ip firewall connection remove [find where reply-dst-address~("^" . $address{{ config.uplinks["VSATDISH"].name }} . "(:|\$)")]
             }
           }
         }
 
-        :set wanStatusOld $wanStatusNew
-        :set wanStatusNewCounter 0
+        :set prevWanStatusText $nextWanStatusText
+        :set nextWanStatusCounter 0
+
+        :delay 1
+
+        :if (:notificationText != "") do {
+          :local notificationBody [:serialize to=json value={"chat_id"={{ config.telegram.chat_id }}; text="$notificationText"}]
+
+          /tool fetch url="https://api.telegram.org/bot{{ config.telegram.api_token }}/sendMessage" \
+              http-method=post \
+              http-header-field="Content-Type: application/json" \
+              http-data=$notificationBody \
+              output=none
+        }
       }
-    } else={
-      :set wanStatusNewCounter 0
     }
-    {% endscript %}"
 
-add name=wan-dst-learn policy=read,write source="{% script %}
-    # Every 15 minutes: sum LAN<->internet traffic per destination /24 over the last 24h (hourly buckets).
-    # Download (reply bytes) >= 100 MiB and >= 50 x upload (original bytes) -> add the /24 to WAN_DST_{{ config.uplinks["VSATDISH"].name }} for 30 days.
-    :global wdRunning
-    :global wdRun
-    :global wdConns
-    :global wdTraffic
-
-    :if ($wdRunning = true) do={
-      :log warning "wan-dst-learn: previous run still active, skipping"
-    } else={
-      :set wdRunning true
-      :do {
-        :local windowSlots 24
-        :local runsPerSlot 4
-        :local minDownload 104857600
-        :local minRatio 50
-        :local listName "WAN_DST_{{ config.uplinks["VSATDISH"].name }}"
-        :local listTimeout 30d
-
-        :if ([:typeof $wdRun] != "num") do={ :set wdRun 0 }
-        :if ([:typeof $wdConns] != "array") do={ :set wdConns ({}) }
-        :if ([:typeof $wdTraffic] != "array") do={ :set wdTraffic ({}) }
-        :set wdRun ($wdRun + 1)
-        :local slot ($wdRun / $runsPerSlot)
-        :local slotKey [:tostr $slot]
-
-        # LAN-originated internet connections carry exactly one of these marks; ISOLATED, LAN-to-LAN,
-        # router-local, health-check (-DIRECT) and inbound connections do not.
-        :local seen ({})
-        :foreach c in=[/ip firewall connection find where (connection-mark="CM-{{ config.uplinks["LANDLINE"].name }}" or connection-mark="CM-{{ config.uplinks["VSATDISH"].name }}" or connection-mark="CM-{{ config.uplinks["MOBILE5G"].name }}")] do={
-          :do {
-            :local cd [/ip firewall connection get $c]
-            :local id [:tostr $c]
-            :local up ($cd->"orig-bytes")
-            :local down ($cd->"repl-bytes")
-            :local dUp $up
-            :local dDown $down
-            :local prev ($wdConns->$id)
-            :if ([:typeof $prev] = "array") do={
-              :if (($up >= ($prev->0)) && ($down >= ($prev->1))) do={
-                :set dUp ($up - ($prev->0))
-                :set dDown ($down - ($prev->1))
-              }
-            }
-            :set ($seen->$id) {$up; $down}
-
-            :if (($dUp + $dDown) > 0) do={
-              :local dst ($cd->"dst-address")
-              :local portPos [:find $dst ":"]
-              :if ([:typeof $portPos] = "num") do={ :set dst [:pick $dst 0 $portPos] }
-              :local net ([:tostr ([:toip $dst] & 255.255.255.0)] . "/24")
-              :local buckets ($wdTraffic->$net)
-              :if ([:typeof $buckets] != "array") do={ :set buckets ({}) }
-              :local bucket ($buckets->$slotKey)
-              :local bUp $dUp
-              :local bDown $dDown
-              :if ([:typeof $bucket] = "array") do={
-                :set bUp (($bucket->0) + $dUp)
-                :set bDown (($bucket->1) + $dDown)
-              }
-              :set ($buckets->$slotKey) {$bUp; $bDown}
-              :set ($wdTraffic->$net) $buckets
-            }
-          } on-error={}
-        }
-        :set wdConns $seen
-
-        :local minSlot ($slot - $windowSlots)
-        :local kept ({})
-        :foreach net,buckets in=$wdTraffic do={
-          :local keptBuckets ({})
-          :local totalUp 0
-          :local totalDown 0
-          :foreach key,bucket in=$buckets do={
-            :if ([:tonum $key] >= $minSlot) do={
-              :set ($keptBuckets->$key) $bucket
-              :set totalUp ($totalUp + ($bucket->0))
-              :set totalDown ($totalDown + ($bucket->1))
-            }
-          }
-          :if ([:len $keptBuckets] > 0) do={
-            :set ($kept->$net) $keptBuckets
-            :if (($totalDown >= $minDownload) && ($totalDown >= ($totalUp * $minRatio))) do={
-              :if ([:len [/ip firewall address-list find where list=$listName and address=$net]] = 0) do={
-                :do {
-                  /ip firewall address-list add list=$listName address=$net timeout=$listTimeout comment="wan-dst-learn"
-                  :log info ("wan-dst-learn: added " . $net . " to " . $listName . " for 30d: down " . ($totalDown / 1048576) . " MiB, up " . ($totalUp / 1048576) . " MiB in last 24h")
-                } on-error={
-                  :log warning ("wan-dst-learn: failed to add " . $net . " to " . $listName)
-                }
-              }
-            }
-          }
-        }
-        :set wdTraffic $kept
-      } on-error={
-        :log error "wan-dst-learn: run failed"
-      }
-      :set wdRunning false
-    }
     {% endscript %}"
 
 /system scheduler
 
-add name=wan-health-check interval=5s on-event="/system script run wan-health-check" policy=read,write,test
-add name=wan-dst-learn interval=15m on-event="/system script run wan-dst-learn" policy=read,write
+add name=wan-health-check interval=5s on-event="/system script run wan-health-check" policy=read,write,policy,test
 
 /interface bridge set brlan vlan-filtering=yes

@@ -1,35 +1,10 @@
-/user ssh-keys remove [find user=admin]
-/tool netwatch remove [find]
-/ip traffic-flow target remove [find]
-/system scheduler remove [find name=wan-health-check]
-/system script remove [find name=wan-health-check]
-/system scheduler remove [find name=wan-dst-learn]
-/system script remove [find name=wan-dst-learn]
-/system script environment remove [find]
-/system ntp client servers remove [find dynamic=no]
-/ip route remove [find dynamic=no]
-/ip firewall nat remove [find dynamic=no]
-/ip firewall mangle remove [find dynamic=no]
-/ip firewall filter remove [find dynamic=no]
-/ip firewall raw remove [find dynamic=no]
-/ip firewall address-list remove [find dynamic=no]
-/ip dns static remove [find]
-/ip dhcp-server network remove [find]
-/ip dhcp-server remove [find]
-/ip pool remove [find]
-/ip dhcp-client remove [find dynamic=no]
-/ip address remove [find dynamic=no]
-/routing table remove [find name~"^RM-"]
-/interface list member remove [find dynamic=no]
-/interface list remove [find name=MANAGEMENT]
-/interface list remove [find name=WAN]
-/interface list remove [find name=LAN]
-/interface vlan remove [find]
-/interface bridge vlan remove [find dynamic=no]
-/interface bridge port remove [find dynamic=no]
-/interface bridge remove [find]
+# /system reset-configuration keep-users=yes no-defaults=yes run-after-reset=rb5009-chapiteau.rsc skip-backup=yes
 
+/system identity set name="gw-asya"
+
+/user ssh-keys remove [find user=admin]
 /user ssh-keys add user=admin key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUGvW0fUY+GipV4AwKymxRiSGuvYQyaTJUbgLrYw8gO"
+/user ssh-keys add user=admin key="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILAYZ7KoJnoNo8s9BgTzvFoUXFbxbFjZmqhOGdKgfdjQ"
 
 :for i from=1 to=10 do={
   :if ([:len [/interface find where name="ether1"]] = 0) do={ :delay 1s }
@@ -296,6 +271,7 @@ add chain=input action=accept    dst-address=127.0.0.1
 add chain=input action=accept    in-interface=vlan10
 add chain=input action=accept    protocol=udp dst-port=53,67,123 in-interface-list=LAN
 add chain=input action=accept    protocol=tcp dst-port=53 in-interface-list=LAN
+add chain=input action=accept    protocol=tcp dst-port=22
 add chain=input action=drop
 
 add chain=forward action=accept  connection-state=established,related,untracked
@@ -314,9 +290,9 @@ add chain=prerouting action=mark-connection in-interface=ether5 src-address-list
 add chain=prerouting action=mark-connection in-interface=ether6 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT"
 add chain=prerouting action=mark-connection in-interface=ether7 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=217.160.70.42/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET-DIRECT" disabled=no
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=213.202.211.221/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT" disabled=no
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=81.169.136.222/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=195.54.178.41/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=151.101.193.143/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=81.95.160.48/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT" disabled=no
 
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
@@ -334,8 +310,10 @@ add chain=prerouting action=mark-connection in-interface-list=LAN src-address-li
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" per-connection-classifier=both-addresses:2/0 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" per-connection-classifier=both-addresses:2/1 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" per-connection-classifier=both-addresses:4/0 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" per-connection-classifier=both-addresses:4/1 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" per-connection-classifier=both-addresses:4/2 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" per-connection-classifier=both-addresses:4/3 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
@@ -364,6 +342,65 @@ add chain=output action=mark-routing dst-address-list=!LAN connection-mark="CM-H
 add chain=output action=mark-routing dst-address-list=!LAN connection-mark="CM-STARLINK-DIRECT" new-routing-mark="RM-STARLINK-DIRECT"
 add chain=output action=mark-routing dst-address-list=!LAN connection-mark="CM-MAGTICOM-DIRECT" new-routing-mark="RM-MAGTICOM-DIRECT"
 
+add chain=forward action=mark-packet in-interface=ether5 out-interface=vlan10 new-packet-mark="PM-HERETNET-MANAGEMENT-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether5 out-interface=vlan200 new-packet-mark="PM-HERETNET-GUEST-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether5 out-interface=vlan210 new-packet-mark="PM-HERETNET-FAMILY_01-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether5 out-interface=vlan220 new-packet-mark="PM-HERETNET-FAMILY_02-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether5 out-interface=vlan230 new-packet-mark="PM-HERETNET-FAMILY_03-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether6 out-interface=vlan10 new-packet-mark="PM-STARLINK-MANAGEMENT-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether6 out-interface=vlan200 new-packet-mark="PM-STARLINK-GUEST-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether6 out-interface=vlan210 new-packet-mark="PM-STARLINK-FAMILY_01-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether6 out-interface=vlan220 new-packet-mark="PM-STARLINK-FAMILY_02-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether6 out-interface=vlan230 new-packet-mark="PM-STARLINK-FAMILY_03-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether7 out-interface=vlan10 new-packet-mark="PM-MAGTICOM-MANAGEMENT-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether7 out-interface=vlan200 new-packet-mark="PM-MAGTICOM-GUEST-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether7 out-interface=vlan210 new-packet-mark="PM-MAGTICOM-FAMILY_01-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether7 out-interface=vlan220 new-packet-mark="PM-MAGTICOM-FAMILY_02-DOWNLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=ether7 out-interface=vlan230 new-packet-mark="PM-MAGTICOM-FAMILY_03-DOWNLOAD" passthrough=no
+
+add chain=forward action=mark-packet in-interface=vlan10 out-interface=ether5 new-packet-mark="PM-HERETNET-MANAGEMENT-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan200 out-interface=ether5 new-packet-mark="PM-HERETNET-GUEST-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan210 out-interface=ether5 new-packet-mark="PM-HERETNET-FAMILY_01-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan220 out-interface=ether5 new-packet-mark="PM-HERETNET-FAMILY_02-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan230 out-interface=ether5 new-packet-mark="PM-HERETNET-FAMILY_03-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan10 out-interface=ether6 new-packet-mark="PM-STARLINK-MANAGEMENT-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan200 out-interface=ether6 new-packet-mark="PM-STARLINK-GUEST-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan210 out-interface=ether6 new-packet-mark="PM-STARLINK-FAMILY_01-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan220 out-interface=ether6 new-packet-mark="PM-STARLINK-FAMILY_02-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan230 out-interface=ether6 new-packet-mark="PM-STARLINK-FAMILY_03-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan10 out-interface=ether7 new-packet-mark="PM-MAGTICOM-MANAGEMENT-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan200 out-interface=ether7 new-packet-mark="PM-MAGTICOM-GUEST-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan210 out-interface=ether7 new-packet-mark="PM-MAGTICOM-FAMILY_01-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan220 out-interface=ether7 new-packet-mark="PM-MAGTICOM-FAMILY_02-UPLOAD" passthrough=no
+add chain=forward action=mark-packet in-interface=vlan230 out-interface=ether7 new-packet-mark="PM-MAGTICOM-FAMILY_03-UPLOAD" passthrough=no
+
+/queue type
+
+add name=FQCODEL-WAN kind=fq-codel
+add name=PCQ-DOWNLOAD kind=pcq pcq-classifier=dst-address pcq-rate=0
+add name=PCQ-UPLOAD kind=pcq pcq-classifier=src-address pcq-rate=0
+
+/queue tree
+
+add name=QT-HERETNET-UPLOAD parent=ether5 packet-mark=PM-HERETNET-MANAGEMENT-UPLOAD,PM-HERETNET-GUEST-UPLOAD,PM-HERETNET-FAMILY_01-UPLOAD,PM-HERETNET-FAMILY_02-UPLOAD,PM-HERETNET-FAMILY_03-UPLOAD max-limit=100M queue=FQCODEL-WAN
+add name=QT-HERETNET-DOWNLOAD parent=global packet-mark=PM-HERETNET-MANAGEMENT-DOWNLOAD,PM-HERETNET-GUEST-DOWNLOAD,PM-HERETNET-FAMILY_01-DOWNLOAD,PM-HERETNET-FAMILY_02-DOWNLOAD,PM-HERETNET-FAMILY_03-DOWNLOAD max-limit=100M queue=FQCODEL-WAN
+add name=QT-STARLINK-UPLOAD parent=ether6 packet-mark=PM-STARLINK-MANAGEMENT-UPLOAD,PM-STARLINK-GUEST-UPLOAD,PM-STARLINK-FAMILY_01-UPLOAD,PM-STARLINK-FAMILY_02-UPLOAD,PM-STARLINK-FAMILY_03-UPLOAD max-limit=10M queue=FQCODEL-WAN
+add name=QT-STARLINK-DOWNLOAD parent=global packet-mark=PM-STARLINK-MANAGEMENT-DOWNLOAD,PM-STARLINK-GUEST-DOWNLOAD,PM-STARLINK-FAMILY_01-DOWNLOAD,PM-STARLINK-FAMILY_02-DOWNLOAD,PM-STARLINK-FAMILY_03-DOWNLOAD max-limit=200M queue=FQCODEL-WAN
+add name=QT-MAGTICOM-UPLOAD parent=ether7 packet-mark=PM-MAGTICOM-MANAGEMENT-UPLOAD,PM-MAGTICOM-GUEST-UPLOAD,PM-MAGTICOM-FAMILY_01-UPLOAD,PM-MAGTICOM-FAMILY_02-UPLOAD,PM-MAGTICOM-FAMILY_03-UPLOAD max-limit=200M queue=FQCODEL-WAN
+add name=QT-MAGTICOM-DOWNLOAD parent=global packet-mark=PM-MAGTICOM-MANAGEMENT-DOWNLOAD,PM-MAGTICOM-GUEST-DOWNLOAD,PM-MAGTICOM-FAMILY_01-DOWNLOAD,PM-MAGTICOM-FAMILY_02-DOWNLOAD,PM-MAGTICOM-FAMILY_03-DOWNLOAD max-limit=200M queue=FQCODEL-WAN
+
+add name=QT-MANAGEMENT-DOWNLOAD parent=vlan10 packet-mark=PM-HERETNET-MANAGEMENT-DOWNLOAD,PM-STARLINK-MANAGEMENT-DOWNLOAD,PM-MAGTICOM-MANAGEMENT-DOWNLOAD max-limit=10M queue=PCQ-DOWNLOAD
+add name=QT-GUEST-DOWNLOAD parent=vlan200 packet-mark=PM-HERETNET-GUEST-DOWNLOAD,PM-STARLINK-GUEST-DOWNLOAD,PM-MAGTICOM-GUEST-DOWNLOAD max-limit=10M queue=PCQ-DOWNLOAD
+add name=QT-FAMILY_01-DOWNLOAD parent=vlan210 packet-mark=PM-HERETNET-FAMILY_01-DOWNLOAD,PM-STARLINK-FAMILY_01-DOWNLOAD,PM-MAGTICOM-FAMILY_01-DOWNLOAD max-limit=200M queue=PCQ-DOWNLOAD
+add name=QT-FAMILY_02-DOWNLOAD parent=vlan220 packet-mark=PM-HERETNET-FAMILY_02-DOWNLOAD,PM-STARLINK-FAMILY_02-DOWNLOAD,PM-MAGTICOM-FAMILY_02-DOWNLOAD max-limit=50M queue=PCQ-DOWNLOAD
+add name=QT-FAMILY_03-DOWNLOAD parent=vlan230 packet-mark=PM-HERETNET-FAMILY_03-DOWNLOAD,PM-STARLINK-FAMILY_03-DOWNLOAD,PM-MAGTICOM-FAMILY_03-DOWNLOAD max-limit=50M queue=PCQ-DOWNLOAD
+
+add name=QT-MANAGEMENT-UPLOAD parent=global packet-mark=PM-HERETNET-MANAGEMENT-UPLOAD,PM-STARLINK-MANAGEMENT-UPLOAD,PM-MAGTICOM-MANAGEMENT-UPLOAD max-limit=10M queue=PCQ-UPLOAD
+add name=QT-GUEST-UPLOAD parent=global packet-mark=PM-HERETNET-GUEST-UPLOAD,PM-STARLINK-GUEST-UPLOAD,PM-MAGTICOM-GUEST-UPLOAD max-limit=2M queue=PCQ-UPLOAD
+add name=QT-FAMILY_01-UPLOAD parent=global packet-mark=PM-HERETNET-FAMILY_01-UPLOAD,PM-STARLINK-FAMILY_01-UPLOAD,PM-MAGTICOM-FAMILY_01-UPLOAD max-limit=100M queue=PCQ-UPLOAD
+add name=QT-FAMILY_02-UPLOAD parent=global packet-mark=PM-HERETNET-FAMILY_02-UPLOAD,PM-STARLINK-FAMILY_02-UPLOAD,PM-MAGTICOM-FAMILY_02-UPLOAD max-limit=25M queue=PCQ-UPLOAD
+add name=QT-FAMILY_03-UPLOAD parent=global packet-mark=PM-HERETNET-FAMILY_03-UPLOAD,PM-STARLINK-FAMILY_03-UPLOAD,PM-MAGTICOM-FAMILY_03-UPLOAD max-limit=25M queue=PCQ-UPLOAD
+
 /ip firewall nat
 
 add chain=srcnat action=masquerade out-interface-list=WAN dst-address-list=!LAN
@@ -374,12 +411,12 @@ set discover-interface-list=MANAGEMENT
 
 /ip route
 
-add dst-address=217.160.70.42/32 gateway=ether5 comment="RT-HERETNET-health-check"
-add dst-address=217.160.70.42/32 blackhole distance=250 comment="BLACKHOLE-RT-HERETNET-health-check"
-add dst-address=213.202.211.221/32 gateway=ether6 comment="RT-STARLINK-health-check"
-add dst-address=213.202.211.221/32 blackhole distance=250 comment="BLACKHOLE-RT-STARLINK-health-check"
-add dst-address=81.169.136.222/32 gateway=ether7 comment="RT-MAGTICOM-health-check"
-add dst-address=81.169.136.222/32 blackhole distance=250 comment="BLACKHOLE-RT-MAGTICOM-health-check"
+add dst-address=195.54.178.41/32 gateway=ether5 comment="RT-HERETNET-health-check"
+add dst-address=195.54.178.41/32 blackhole distance=250 comment="BLACKHOLE-RT-HERETNET-health-check"
+add dst-address=151.101.193.143/32 gateway=ether6 comment="RT-STARLINK-health-check"
+add dst-address=151.101.193.143/32 blackhole distance=250 comment="BLACKHOLE-RT-STARLINK-health-check"
+add dst-address=81.95.160.48/32 gateway=ether7 comment="RT-MAGTICOM-health-check"
+add dst-address=81.95.160.48/32 blackhole distance=250 comment="BLACKHOLE-RT-MAGTICOM-health-check"
 add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=main comment="RT-HERETNET-main" disabled=no
 add dst-address=0.0.0.0/0 gateway=ether6 distance=2 routing-table=main comment="RT-STARLINK-main" disabled=yes
 add dst-address=0.0.0.0/0 gateway=ether7 distance=3 routing-table=main comment="RT-MAGTICOM-main" disabled=yes
@@ -415,18 +452,24 @@ set disable-ipv6=yes forward=no accept-router-advertisements=no
 add interface=ether5 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether5" script="\n\
 :if (\$bound=1) do={\n\
   /ip route set [find where comment~\"^RT-HERETNET\"] gateway=(\$\"gateway-address\" . \"%ether5\")\n\
+} else={\n\
+  /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
 }\n\
 "
 
 add interface=ether6 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether6" script="\n\
 :if (\$bound=1) do={\n\
   /ip route set [find where comment~\"^RT-STARLINK\"] gateway=(\$\"gateway-address\" . \"%ether6\")\n\
+} else={\n\
+  /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
 }\n\
 "
 
 add interface=ether7 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether7" script="\n\
 :if (\$bound=1) do={\n\
   /ip route set [find where comment~\"^RT-MAGTICOM\"] gateway=(\$\"gateway-address\" . \"%ether7\")\n\
+} else={\n\
+  /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
 }\n\
 "
 
@@ -458,6 +501,16 @@ add address="172.22.230.0/24" gateway=172.22.230.1 dns-server=172.22.230.1 ntp-s
 
 set telnet disabled=yes
 set ftp disabled=yes
+set ssh disabled=no
+set winbox disabled=no
+set www disabled=no
+set www-ssl disabled=yes
+set api disabled=no
+set api-ssl disabled=yes
+
+/tool bandwidth-server
+
+set enabled=no
 
 /tool mac-server
 
@@ -481,9 +534,9 @@ add dst-address=172.22.10.2 port=4444 version=ipfix
 
 /tool netwatch
 
-add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="HERETNET_health_check" host=217.160.70.42
-add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="STARLINK_health_check" host=213.202.211.221
-add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="MAGTICOM_health_check" host=81.169.136.222
+add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="HERETNET_health_check" host=195.54.178.41
+add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="STARLINK_health_check" host=151.101.193.143
+add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="MAGTICOM_health_check" host=81.95.160.48
 
 /system clock
 
@@ -510,27 +563,43 @@ add address=3.bg.pool.ntp.org
 
 /system script
 
-add name=wan-health-check policy=read,write,test source="\n\
-    :global wanStatusOld\n\
-    :global wanStatusNewCounter\n\
+add name=wan-health-check policy=read,write,policy,test source="\n\
+    :global prevWanStatusText\n\
+    :global nextWanStatusCounter\n\
+    :global nextWanStatusLastTime\n\
 \n\
-    :if ([:typeof \$wanStatusOld] = \"nothing\") do={\n\
-      :set wanStatusOld \"UNDEFINED\"\n\
-      :set wanStatusNewCounter 0\n\
+    :if ([:typeof \$prevWanStatusText] = \"nothing\") do={\n\
+      :set prevWanStatusText \"UNDEFINED\"\n\
+      :set nextWanStatusCounter 0\n\
+      :set nextWanStatusLastTime \"UNDEFINED\"\n\
     }\n\
 \n\
-    :local HERETNET_status [/tool netwatch get [find where comment=(\"HERETNET_health_check\")] status]\n\
-    :local STARLINK_status [/tool netwatch get [find where comment=(\"STARLINK_health_check\")] status]\n\
-    :local wanStatusNew (\"HERETNET-\" . \$HERETNET_status . \"-STARLINK-\" . \$STARLINK_status)\n\
-    :local wanStatusIsDefined ((\$HERETNET_status != \"unknown\") && (\$STARLINK_status != \"unknown\"))\n\
+    :local statusTextHERETNET [/tool netwatch get [find where comment=(\"HERETNET_health_check\")] status]\n\
+    :local statusTextSTARLINK [/tool netwatch get [find where comment=(\"STARLINK_health_check\")] status]\n\
+    :local statusTimeHERETNET [/tool netwatch get [find where comment=(\"HERETNET_health_check\")] since]\n\
+    :local statusTimeSTARLINK [/tool netwatch get [find where comment=(\"STARLINK_health_check\")] since]\n\
+    :local nextWanStatusText (\"HERETNET-\" . \$statusTextHERETNET . \"-STARLINK-\" . \$statusTextSTARLINK)\n\
+    :local nextWanStatusTime (\"HERETNET-\" . \$statusTimeHERETNET . \"-STARLINK-\" . \$statusTimeSTARLINK)\n\
 \n\
-    :if (\$wanStatusIsDefined && (\$wanStatusNew != \$wanStatusOld)) do={\n\
-      :set wanStatusNewCounter (\$wanStatusNewCounter + 1)\n\
+    :if (\$nextWanStatusLastTime != \$nextWanStatusTime) do={\n\
+      :set nextWanStatusLastTime \$nextWanStatusTime\n\
+      :set nextWanStatusCounter 0\n\
+    }\n\
 \n\
-      :if (\$wanStatusNewCounter >= 3) do={\n\
-        :if (\$HERETNET_status = \"up\") do={\n\
-          :if (\$STARLINK_status = \"up\") do={\n\
+    :local notificationText \"\"\n\
+\n\
+    :if (\$prevWanStatusText != \$nextWanStatusText) do={\n\
+      :set nextWanStatusCounter (\$nextWanStatusCounter + 1)\n\
+\n\
+      :if (\$nextWanStatusCounter >= 3) do={\n\
+\n\
+        :if (\$statusTextHERETNET = \"up\") do={\n\
+          :if (\$statusTextSTARLINK = \"up\") do={\n\
             # HERETNET-UP-STARLINK-UP\n\
+            :log warning \"HERETNET-UP-STARLINK-UP\"\n\
+\n\
+            :set notificationText \"HERETNET is UP, STARLINK is UP.\"\n\
+\n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=no\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=no\n\
             /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
@@ -540,14 +609,18 @@ add name=wan-health-check policy=read,write,test source="\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-dn\"] disabled=yes\n\
             /ip firewall connection remove [find where connection-mark=\"CM-MAGTICOM\"]\n\
 \n\
-            :local MAGTICOM_address [:tostr [/ip dhcp-client get [find where interface=ether7] address]]\n\
+            :local addressMAGTICOM [:tostr [/ip dhcp-client get [find where interface=ether7] address]]\n\
 \n\
-            :if ([:len \$MAGTICOM_address] > 0) do={\n\
-              :set MAGTICOM_address [:pick \$MAGTICOM_address 0 [:find \$MAGTICOM_address \"/\"]]\n\
-              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$MAGTICOM_address . \":\")]\n\
+            :if ([:len \$addressMAGTICOM] > 0) do={\n\
+              :set addressMAGTICOM [:pick \$addressMAGTICOM 0 [:find \$addressMAGTICOM \"/\"]]\n\
+              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$addressMAGTICOM . \"(:|\\\$)\")]\n\
             }\n\
           } else={\n\
             # HERETNET-UP-STARLINK-dn\n\
+            :log warning \"HERETNET-UP-STARLINK-dn\"\n\
+\n\
+            :set notificationText \"HERETNET is UP, STARLINK is down.\"\n\
+\n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=no\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
             /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
@@ -558,23 +631,27 @@ add name=wan-health-check policy=read,write,test source="\n\
             /ip firewall connection remove [find where connection-mark=\"CM-STARLINK\"]\n\
             /ip firewall connection remove [find where connection-mark=\"CM-MAGTICOM\"]\n\
 \n\
-            :local STARLINK_address [:tostr [/ip dhcp-client get [find where interface=ether6] address]]\n\
+            :local addressSTARLINK [:tostr [/ip dhcp-client get [find where interface=ether6] address]]\n\
 \n\
-            :if ([:len \$STARLINK_address] > 0) do={\n\
-              :set STARLINK_address [:pick \$STARLINK_address 0 [:find \$STARLINK_address \"/\"]]\n\
-              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$STARLINK_address . \":\")]\n\
+            :if ([:len \$addressSTARLINK] > 0) do={\n\
+              :set addressSTARLINK [:pick \$addressSTARLINK 0 [:find \$addressSTARLINK \"/\"]]\n\
+              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$addressSTARLINK . \"(:|\\\$)\")]\n\
             }\n\
 \n\
-            :local MAGTICOM_address [:tostr [/ip dhcp-client get [find where interface=ether7] address]]\n\
+            :local addressMAGTICOM [:tostr [/ip dhcp-client get [find where interface=ether7] address]]\n\
 \n\
-            :if ([:len \$MAGTICOM_address] > 0) do={\n\
-              :set MAGTICOM_address [:pick \$MAGTICOM_address 0 [:find \$MAGTICOM_address \"/\"]]\n\
-              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$MAGTICOM_address . \":\")]\n\
+            :if ([:len \$addressMAGTICOM] > 0) do={\n\
+              :set addressMAGTICOM [:pick \$addressMAGTICOM 0 [:find \$addressMAGTICOM \"/\"]]\n\
+              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$addressMAGTICOM . \"(:|\\\$)\")]\n\
             }\n\
           }\n\
         } else={\n\
-          :if (\$STARLINK_status = \"up\") do={\n\
+          :if (\$statusTextSTARLINK = \"up\") do={\n\
             # HERETNET-dn-STARLINK-UP\n\
+            :log warning \"HERETNET-dn-STARLINK-UP\"\n\
+\n\
+            :set notificationText \"HERETNET is down, STARLINK is UP.\"\n\
+            \n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=no\n\
             /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
@@ -585,21 +662,25 @@ add name=wan-health-check policy=read,write,test source="\n\
             /ip firewall connection remove [find where connection-mark=\"CM-HERETNET\"]\n\
             /ip firewall connection remove [find where connection-mark=\"CM-MAGTICOM\"]\n\
 \n\
-            :local HERETNET_address [:tostr [/ip dhcp-client get [find where interface=ether5] address]]\n\
+            :local addressHERETNET [:tostr [/ip dhcp-client get [find where interface=ether5] address]]\n\
 \n\
-            :if ([:len \$HERETNET_address] > 0) do={\n\
-              :set HERETNET_address [:pick \$HERETNET_address 0 [:find \$HERETNET_address \"/\"]]\n\
-              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$HERETNET_address . \":\")]\n\
+            :if ([:len \$addressHERETNET] > 0) do={\n\
+              :set addressHERETNET [:pick \$addressHERETNET 0 [:find \$addressHERETNET \"/\"]]\n\
+              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$addressHERETNET . \"(:|\\\$)\")]\n\
             }\n\
 \n\
-            :local MAGTICOM_address [:tostr [/ip dhcp-client get [find where interface=ether7] address]]\n\
+            :local addressMAGTICOM [:tostr [/ip dhcp-client get [find where interface=ether7] address]]\n\
 \n\
-            :if ([:len \$MAGTICOM_address] > 0) do={\n\
-              :set MAGTICOM_address [:pick \$MAGTICOM_address 0 [:find \$MAGTICOM_address \"/\"]]\n\
-              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$MAGTICOM_address . \":\")]\n\
+            :if ([:len \$addressMAGTICOM] > 0) do={\n\
+              :set addressMAGTICOM [:pick \$addressMAGTICOM 0 [:find \$addressMAGTICOM \"/\"]]\n\
+              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$addressMAGTICOM . \"(:|\\\$)\")]\n\
             }\n\
           } else={\n\
             # HERETNET-dn-STARLINK-dn\n\
+            :log warning \"HERETNET-dn-STARLINK-dn\"\n\
+\n\
+            :set notificationText \"HERETNET is down, STARLINK is down.\"\n\
+\n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
             /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=no\n\
@@ -610,138 +691,44 @@ add name=wan-health-check policy=read,write,test source="\n\
             /ip firewall connection remove [find where connection-mark=\"CM-HERETNET\"]\n\
             /ip firewall connection remove [find where connection-mark=\"CM-STARLINK\"]\n\
 \n\
-            :local HERETNET_address [:tostr [/ip dhcp-client get [find where interface=ether5] address]]\n\
+            :local addressHERETNET [:tostr [/ip dhcp-client get [find where interface=ether5] address]]\n\
 \n\
-            :if ([:len \$HERETNET_address] > 0) do={\n\
-              :set HERETNET_address [:pick \$HERETNET_address 0 [:find \$HERETNET_address \"/\"]]\n\
-              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$HERETNET_address . \":\")]\n\
+            :if ([:len \$addressHERETNET] > 0) do={\n\
+              :set addressHERETNET [:pick \$addressHERETNET 0 [:find \$addressHERETNET \"/\"]]\n\
+              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$addressHERETNET . \"(:|\\\$)\")]\n\
             }\n\
 \n\
-            :local STARLINK_address [:tostr [/ip dhcp-client get [find where interface=ether6] address]]\n\
+            :local addressSTARLINK [:tostr [/ip dhcp-client get [find where interface=ether6] address]]\n\
 \n\
-            :if ([:len \$STARLINK_address] > 0) do={\n\
-              :set STARLINK_address [:pick \$STARLINK_address 0 [:find \$STARLINK_address \"/\"]]\n\
-              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$STARLINK_address . \":\")]\n\
+            :if ([:len \$addressSTARLINK] > 0) do={\n\
+              :set addressSTARLINK [:pick \$addressSTARLINK 0 [:find \$addressSTARLINK \"/\"]]\n\
+              /ip firewall connection remove [find where reply-dst-address~(\"^\" . \$addressSTARLINK . \"(:|\\\$)\")]\n\
             }\n\
           }\n\
         }\n\
 \n\
-        :set wanStatusOld \$wanStatusNew\n\
-        :set wanStatusNewCounter 0\n\
+        :set prevWanStatusText \$nextWanStatusText\n\
+        :set nextWanStatusCounter 0\n\
+\n\
+        :delay 1\n\
+\n\
+        :if (:notificationText != \"\") do {\n\
+          :local notificationBody [:serialize to=json value={\"chat_id\"=-1005849742705; text=\"\$notificationText\"}]\n\
+\n\
+          /tool fetch url=\"https://api.telegram.org/bot9045701386:AAG0E0U6fwce3O0VfAm-Opiv0wNwF-jtkfo/sendMessage\" \\\n\
+              http-method=post \\\n\
+              http-header-field=\"Content-Type: application/json\" \\\n\
+              http-data=\$notificationBody \\\n\
+              output=none\n\
+        }\n\
       }\n\
-    } else={\n\
-      :set wanStatusNewCounter 0\n\
     }\n\
-    \n\
-"
-
-add name=wan-dst-learn policy=read,write source="\n\
-    # Every 15 minutes: sum LAN<->internet traffic per destination /24 over the last 24h (hourly buckets).\n\
-    # Download (reply bytes) >= 100 MiB and >= 50 x upload (original bytes) -> add the /24 to WAN_DST_STARLINK for 30 days.\n\
-    :global wdRunning\n\
-    :global wdRun\n\
-    :global wdConns\n\
-    :global wdTraffic\n\
 \n\
-    :if (\$wdRunning = true) do={\n\
-      :log warning \"wan-dst-learn: previous run still active, skipping\"\n\
-    } else={\n\
-      :set wdRunning true\n\
-      :do {\n\
-        :local windowSlots 24\n\
-        :local runsPerSlot 4\n\
-        :local minDownload 104857600\n\
-        :local minRatio 50\n\
-        :local listName \"WAN_DST_STARLINK\"\n\
-        :local listTimeout 30d\n\
-\n\
-        :if ([:typeof \$wdRun] != \"num\") do={ :set wdRun 0 }\n\
-        :if ([:typeof \$wdConns] != \"array\") do={ :set wdConns ({}) }\n\
-        :if ([:typeof \$wdTraffic] != \"array\") do={ :set wdTraffic ({}) }\n\
-        :set wdRun (\$wdRun + 1)\n\
-        :local slot (\$wdRun / \$runsPerSlot)\n\
-        :local slotKey [:tostr \$slot]\n\
-\n\
-        # LAN-originated internet connections carry exactly one of these marks; ISOLATED, LAN-to-LAN,\n\
-        # router-local, health-check (-DIRECT) and inbound connections do not.\n\
-        :local seen ({})\n\
-        :foreach c in=[/ip firewall connection find where (connection-mark=\"CM-HERETNET\" or connection-mark=\"CM-STARLINK\" or connection-mark=\"CM-MAGTICOM\")] do={\n\
-          :do {\n\
-            :local cd [/ip firewall connection get \$c]\n\
-            :local id [:tostr \$c]\n\
-            :local up (\$cd->\"orig-bytes\")\n\
-            :local down (\$cd->\"repl-bytes\")\n\
-            :local dUp \$up\n\
-            :local dDown \$down\n\
-            :local prev (\$wdConns->\$id)\n\
-            :if ([:typeof \$prev] = \"array\") do={\n\
-              :if ((\$up >= (\$prev->0)) && (\$down >= (\$prev->1))) do={\n\
-                :set dUp (\$up - (\$prev->0))\n\
-                :set dDown (\$down - (\$prev->1))\n\
-              }\n\
-            }\n\
-            :set (\$seen->\$id) {\$up; \$down}\n\
-\n\
-            :if ((\$dUp + \$dDown) > 0) do={\n\
-              :local dst (\$cd->\"dst-address\")\n\
-              :local portPos [:find \$dst \":\"]\n\
-              :if ([:typeof \$portPos] = \"num\") do={ :set dst [:pick \$dst 0 \$portPos] }\n\
-              :local net ([:tostr ([:toip \$dst] & 255.255.255.0)] . \"/24\")\n\
-              :local buckets (\$wdTraffic->\$net)\n\
-              :if ([:typeof \$buckets] != \"array\") do={ :set buckets ({}) }\n\
-              :local bucket (\$buckets->\$slotKey)\n\
-              :local bUp \$dUp\n\
-              :local bDown \$dDown\n\
-              :if ([:typeof \$bucket] = \"array\") do={\n\
-                :set bUp ((\$bucket->0) + \$dUp)\n\
-                :set bDown ((\$bucket->1) + \$dDown)\n\
-              }\n\
-              :set (\$buckets->\$slotKey) {\$bUp; \$bDown}\n\
-              :set (\$wdTraffic->\$net) \$buckets\n\
-            }\n\
-          } on-error={}\n\
-        }\n\
-        :set wdConns \$seen\n\
-\n\
-        :local minSlot (\$slot - \$windowSlots)\n\
-        :local kept ({})\n\
-        :foreach net,buckets in=\$wdTraffic do={\n\
-          :local keptBuckets ({})\n\
-          :local totalUp 0\n\
-          :local totalDown 0\n\
-          :foreach key,bucket in=\$buckets do={\n\
-            :if ([:tonum \$key] >= \$minSlot) do={\n\
-              :set (\$keptBuckets->\$key) \$bucket\n\
-              :set totalUp (\$totalUp + (\$bucket->0))\n\
-              :set totalDown (\$totalDown + (\$bucket->1))\n\
-            }\n\
-          }\n\
-          :if ([:len \$keptBuckets] > 0) do={\n\
-            :set (\$kept->\$net) \$keptBuckets\n\
-            :if ((\$totalDown >= \$minDownload) && (\$totalDown >= (\$totalUp * \$minRatio))) do={\n\
-              :if ([:len [/ip firewall address-list find where list=\$listName and address=\$net]] = 0) do={\n\
-                :do {\n\
-                  /ip firewall address-list add list=\$listName address=\$net timeout=\$listTimeout comment=\"wan-dst-learn\"\n\
-                  :log info (\"wan-dst-learn: added \" . \$net . \" to \" . \$listName . \" for 30d: down \" . (\$totalDown / 1048576) . \" MiB, up \" . (\$totalUp / 1048576) . \" MiB in last 24h\")\n\
-                } on-error={\n\
-                  :log warning (\"wan-dst-learn: failed to add \" . \$net . \" to \" . \$listName)\n\
-                }\n\
-              }\n\
-            }\n\
-          }\n\
-        }\n\
-        :set wdTraffic \$kept\n\
-      } on-error={\n\
-        :log error \"wan-dst-learn: run failed\"\n\
-      }\n\
-      :set wdRunning false\n\
-    }\n\
     \n\
 "
 
 /system scheduler
 
-add name=wan-health-check interval=5s on-event="/system script run wan-health-check" policy=read,write,test
-add name=wan-dst-learn interval=15m on-event="/system script run wan-dst-learn" policy=read,write
+add name=wan-health-check interval=5s on-event="/system script run wan-health-check" policy=read,write,policy,test
 
 /interface bridge set brlan vlan-filtering=yes

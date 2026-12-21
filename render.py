@@ -25,7 +25,7 @@ class ScriptExtension(Extension):
     def _process(self, caller):
         content = caller()
         trailing = "\n" if content.endswith("\n") else ""
-        out = "\n".join(line.replace("$", "\\$").replace('"', '\\"') + "\\n\\" for line in content.splitlines()) + trailing + "\n"
+        out = "\n".join(line.replace("\\", "\\\\").replace("$", "\\$").replace('"', '\\"') + "\\n\\" for line in content.splitlines()) + trailing + "\n"
 
         return Markup(out) if isinstance(content, Markup) else out
 

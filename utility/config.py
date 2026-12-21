@@ -1,25 +1,40 @@
 from ipaddress import IPv4Address
 from ipaddress import IPv4Network
+from dataclasses import field
 from pydantic.dataclasses import dataclass
 from pydantic import Field
 from pydantic import TypeAdapter
+from typing import Annotated
 from typing import Literal
 from typing import Optional
+from typing import Union
 
+RATE_PATTERN = r"^(0|[1-9][0-9]*[kMG]?)$"  # "0" = unlimited
+IDENTITY_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9._-]*$"
+TELEGRAM_USERNAME_PATTERN = r"^[A-Za-z][A-Za-z0-9_]{1,29}[Bb][Oo][Tt]$"  # Telegram bot usernames: 5-32 chars, end in "bot"
+TELEGRAM_API_TOKEN_PATTERN = r"^[0-9]+:[A-Za-z0-9_-]{30,}$"  # "<bot id>:<secret>", as issued by @BotFather
+WAN_NAME_PATTERN = r"^[A-Za-z][A-Za-z0-9]*$"  # used inside script variable names: no "_" or "-"
 UPLINK_TYPE = Literal["UPLINK_BALANCED", "UPLINK_LANDLINE", "UPLINK_VSATDISH", "UPLINK_ISOLATED"]
 
 
 @dataclass
-class ConfigJsonPort:
-    type: str
+class ConfigJsonLanPort:
+    type: Literal["LAN"]
     name: str
+    vlans: list[int]
+
+
+@dataclass
+class ConfigJsonWanPort:
+    type: Literal["WAN"]
+    name: Annotated[str, Field(pattern=WAN_NAME_PATTERN)]
+    upload_speed: Annotated[int, Field(ge=1)]  # Mbit/s
+    download_speed: Annotated[int, Field(ge=1)]  # Mbit/s
     mode: Optional[str] = None
-    vlans: Optional[list[int]] = None
-    upload_speed: Optional[int] = None
-    download_speed: Optional[int] = None
     health_check_target: Optional[str] = None
     dst_domains: list[str] = Field(default_factory=list)
     dst_addresses: list[IPv4Network] = Field(default_factory=list)
+    local_networks: list[IPv4Network] = Field(default_factory=list)
 
 
 @dataclass
@@ -29,6 +44,8 @@ class ConfigJsonVLAN:
     ipv4_subnets: dict[UPLINK_TYPE, IPv4Network]
     ipv4_dhcp_pool_ranges: list[IPv4Network]
     ipv4_dhcp_lease: int
+    download_limit: str = Field(pattern=RATE_PATTERN)
+    upload_limit: str = Field(pattern=RATE_PATTERN)
 
 
 @dataclass
@@ -38,10 +55,19 @@ class ConfigJsonIpfix:
 
 
 @dataclass
+class ConfigJsonTelegram:
+    username: Annotated[str, Field(pattern=TELEGRAM_USERNAME_PATTERN)]
+    api_token: Annotated[str, Field(pattern=TELEGRAM_API_TOKEN_PATTERN, repr=False)]
+    chat_id: int
+
+
+@dataclass
 class ConfigJson:
+    identity: Annotated[str, Field(pattern=IDENTITY_PATTERN)]
     vlans: dict[str, ConfigJsonVLAN]
-    ports: dict[str, ConfigJsonPort]
+    ports: dict[str, Annotated[Union[ConfigJsonLanPort, ConfigJsonWanPort], Field(discriminator="type")]]
     ipfix: Optional[ConfigJsonIpfix] = None
+    telegram: Optional[ConfigJsonTelegram] = None
 
 
 @dataclass
@@ -51,6 +77,8 @@ class ConfigDataVLAN:
     ipv4_subnets: dict[UPLINK_TYPE, IPv4Network]
     ipv4_dhcp_pool_ranges: list[IPv4Network]
     ipv4_dhcp_lease: int
+    download_limit: str
+    upload_limit: str
     tagged_ports: list[str]
     untagged_ports: list[str]
 
@@ -72,6 +100,7 @@ class ConfigDataWanPort:
     health_check_target: str
     dst_domains: list[str]
     dst_addresses: list[IPv4Network]
+    local_networks: list[IPv4Network]
 
 
 @dataclass
@@ -81,12 +110,21 @@ class ConfigDataIpfix:
 
 
 @dataclass
+class ConfigDataTelegram:
+    username: str
+    api_token: str = field(repr=False)
+    chat_id: int
+
+
+@dataclass
 class ConfigData:
+    identity: str
     vlans: dict[str, ConfigDataVLAN]
     lan_ports: dict[str, ConfigDataLanPort]
     wan_ports: dict[str, ConfigDataWanPort]
     uplinks: dict[str, ConfigDataWanPort]
     ipfix: Optional[ConfigDataIpfix]
+    telegram: Optional[ConfigDataTelegram]
 
 
 def load_config(path: str) -> ConfigData:
@@ -106,6 +144,8 @@ def load_config(path: str) -> ConfigData:
             vlan_ipv4_subnets,
             vlan_ipv4_dhcp_pool_ranges,
             vlan_data.ipv4_dhcp_lease,
+            vlan_data.download_limit,
+            vlan_data.upload_limit,
             [],
             [],
         )
@@ -140,10 +180,12 @@ def load_config(path: str) -> ConfigData:
                 port_json.health_check_target,
                 port_json.dst_domains,
                 port_json.dst_addresses,
+                port_json.local_networks,
             )
             wan_ports[port_name] = wan_port
             uplinks[wan_port.mode] = wan_port
 
     ipfix = ConfigDataIpfix(config_json.ipfix.address, config_json.ipfix.port) if config_json.ipfix else None
+    telegram = ConfigDataTelegram(config_json.telegram.username, config_json.telegram.api_token, config_json.telegram.chat_id) if config_json.telegram else None
 
-    return ConfigData(vlans, lan_ports, wan_ports, uplinks, ipfix)
+    return ConfigData(config_json.identity, vlans, lan_ports, wan_ports, uplinks, ipfix, telegram)

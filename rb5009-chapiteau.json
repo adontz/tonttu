@@ -1,4 +1,10 @@
 {
+    "identity": "gw-asya",
+    "telegram": {
+        "username": "k2s0_robot",
+        "api_token": "9045701386:AAG0E0U6fwce3O0VfAm-Opiv0wNwF-jtkfo",
+        "chat_id": "-1005849742705"
+    },
     "vlans": {
         "MANAGEMENT": {
             "id": 10,
@@ -13,7 +19,9 @@
                 "172.22.10.64/27",
                 "172.22.10.96/27"
             ],
-            "ipv4_dhcp_lease": 1440
+            "ipv4_dhcp_lease": 1440,
+            "download_limit": "10M",
+            "upload_limit": "10M"
         },
         "GUEST": {
             "id": 200,
@@ -26,7 +34,9 @@
                 "172.22.200.64/27",
                 "172.22.200.96/27"
             ],
-            "ipv4_dhcp_lease": 30
+            "ipv4_dhcp_lease": 30,
+            "download_limit": "10M",
+            "upload_limit": "2M"
         },
         "FAMILY_01": {
             "id": 210,
@@ -42,7 +52,9 @@
                 "172.22.210.64/27",
                 "172.22.210.96/27"
             ],
-            "ipv4_dhcp_lease": 4320
+            "ipv4_dhcp_lease": 4320,
+            "download_limit": "200M",
+            "upload_limit": "100M"
         },
         "FAMILY_02": {
             "id": 220,
@@ -58,7 +70,9 @@
                 "172.22.220.64/27",
                 "172.22.220.96/27"
             ],
-            "ipv4_dhcp_lease": 4320
+            "ipv4_dhcp_lease": 4320,
+            "download_limit": "50M",
+            "upload_limit": "25M"
         },
         "FAMILY_03": {
             "id": 230,
@@ -74,7 +88,9 @@
                 "172.22.230.64/27",
                 "172.22.230.96/27"
             ],
-            "ipv4_dhcp_lease": 4320
+            "ipv4_dhcp_lease": 4320,
+            "download_limit": "50M",
+            "upload_limit": "25M"
         }
     },
     "ports": {
@@ -112,7 +128,7 @@
             "mode": "LANDLINE",
             "upload_speed": 100,
             "download_speed": 100,
-            "health_check_target": "217.160.70.42",
+            "health_check_target": "195.54.178.41",
             "dst_domains": [],
             "dst_addresses": []
         },
@@ -122,7 +138,10 @@
             "mode": "VSATDISH",
             "upload_speed": 10,
             "download_speed": 200,
-            "health_check_target": "213.202.211.221",
+            "health_check_target": "151.101.193.143",
+            "local_networks": [
+                "192.168.100.1/32"
+            ],
             "dst_domains": [
                 "1a-1791.com",
                 "adjaranet.com",
@@ -267,7 +286,7 @@
             "mode": "MOBILE5G",
             "upload_speed": 200,
             "download_speed": 200,
-            "health_check_target": "81.169.136.222"
+            "health_check_target": "81.95.160.48"
         },
         "ether8": {
             "type": "LAN",
