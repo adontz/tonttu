@@ -32,9 +32,16 @@ class ConfigJsonVLAN:
 
 
 @dataclass
+class ConfigJsonIpfix:
+    address: IPv4Address
+    port: int = Field(default=4739, ge=1, le=65535)
+
+
+@dataclass
 class ConfigJson:
     vlans: dict[str, ConfigJsonVLAN]
     ports: dict[str, ConfigJsonPort]
+    ipfix: Optional[ConfigJsonIpfix] = None
 
 
 @dataclass
@@ -68,11 +75,18 @@ class ConfigDataWanPort:
 
 
 @dataclass
+class ConfigDataIpfix:
+    address: IPv4Address
+    port: int
+
+
+@dataclass
 class ConfigData:
     vlans: dict[str, ConfigDataVLAN]
     lan_ports: dict[str, ConfigDataLanPort]
     wan_ports: dict[str, ConfigDataWanPort]
     uplinks: dict[str, ConfigDataWanPort]
+    ipfix: Optional[ConfigDataIpfix]
 
 
 def load_config(path: str) -> ConfigData:
@@ -130,4 +144,6 @@ def load_config(path: str) -> ConfigData:
             wan_ports[port_name] = wan_port
             uplinks[wan_port.mode] = wan_port
 
-    return ConfigData(vlans, lan_ports, wan_ports, uplinks)
+    ipfix = ConfigDataIpfix(config_json.ipfix.address, config_json.ipfix.port) if config_json.ipfix else None
+
+    return ConfigData(vlans, lan_ports, wan_ports, uplinks, ipfix)

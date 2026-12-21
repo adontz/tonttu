@@ -1,5 +1,6 @@
 /user ssh-keys remove [find user=admin]
 /tool netwatch remove [find]
+/ip traffic-flow target remove [find]
 /system scheduler remove [find name=wan-health-check]
 /system script remove [find name=wan-health-check]
 /system scheduler remove [find name=wan-dst-learn]
@@ -18,7 +19,7 @@
 /ip pool remove [find]
 /ip dhcp-client remove [find dynamic=no]
 /ip address remove [find dynamic=no]
-/routing table remove [find name~"^WAN-"]
+/routing table remove [find name~"^RM-"]
 /interface list member remove [find dynamic=no]
 /interface list remove [find name=MANAGEMENT]
 /interface list remove [find name=WAN]
@@ -95,13 +96,13 @@ add interface=vlan230 list=LAN comment="sfp-sfpplus1; ether4"
 
 /routing table
 
-add name=WAN-HERETNET fib
-add name=WAN-STARLINK fib
-add name=WAN-MAGTICOM fib
+add name=RM-HERETNET fib
+add name=RM-STARLINK fib
+add name=RM-MAGTICOM fib
 
-add name=WAN-HERETNET-DIRECT fib
-add name=WAN-STARLINK-DIRECT fib
-add name=WAN-MAGTICOM-DIRECT fib
+add name=RM-HERETNET-DIRECT fib
+add name=RM-STARLINK-DIRECT fib
+add name=RM-MAGTICOM-DIRECT fib
 
 /ip address
 
@@ -116,21 +117,149 @@ add address=172.22.230.1/24 interface=vlan230 comment="sfp-sfpplus1; ether4"
 set allow-remote-requests=yes servers=1.1.1.3,1.0.0.3;
 
 /ip dns static
-add type=FWD name=windowsupdate.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK address-list-timeout=24h comment="WAN_DST_STARLINK"
-add type=FWD name=update.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK address-list-timeout=24h comment="WAN_DST_STARLINK"
-add type=FWD name=delivery.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK address-list-timeout=24h comment="WAN_DST_STARLINK"
-add type=FWD name=download.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK address-list-timeout=24h comment="WAN_DST_STARLINK"
-add type=FWD name=do.dsp.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK address-list-timeout=24h comment="WAN_DST_STARLINK"
+
+add type=FWD name=1a-1791.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=adjaranet.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=aiv-cdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=aiv-delivery.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=almalinux.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=amazonvideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=android.clients.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=api.snapcraft.io match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=appldnld.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=archive.mozilla.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=archive.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=assets1.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=assets2.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=bamgrid.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=bilibili.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=bilivideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=cbsaavideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=cbsivideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=cdn.redhat.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=cdninstagram.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=centos.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=crunchyroll.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=d4c.nintendo.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dailymotion.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dazn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=deb.debian.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=delivery.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=disney-plus.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=disneyplus.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=disneystreaming.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dl.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dl.l.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dl.playstation.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dlassets.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dmcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=do.dsp.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=download-installer.cdn.mozilla.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=download.epicgames.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=download.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=download.mozilla.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=dssott.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=emdl.ws.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=epicgames-download1.akamaized.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=fastly-download.epicgames.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=fbcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=fbsbx.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=fedoraproject.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=flathub.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=gdmf.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=googlevideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=gvt1.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=hbomax.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=hbomaxcdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=hulu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=huluim.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=hulustream.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=iosapps.itunes.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=iq.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=iqiyi.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=ivi.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=jtvnw.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=kick.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=kinopoisk.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=kion.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=max.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=mesu.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=miui.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=more.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=mubi.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=myvideo.ge match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=netflix.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=netflix.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=nflxext.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=nflximg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=nflximg.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=nflxso.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=nflxvideo.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=officecdn.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=okko.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=oscdn.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=ospserver.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=osrecovery.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=osxapps.itunes.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=ota.googlezip.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=paramountplus.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=peacocktv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=play.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=plex.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=pluto.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=ports.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=premier.one match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=primevideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=pv-cdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=rockylinux.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=rumble.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=rutube.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=security.debian.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=security.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=snapcraftcontent.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=start.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=steamcontent.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=steampipe.akamaized.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=swcdn.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=swdist.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=swdownload.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=swscan.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=tiktok.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=tiktokcdn-us.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=tiktokcdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=tiktokv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=ttvnw.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=tubi.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=tubitv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=tv.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=twimg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=twitch.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=twitchcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=twitchsvc.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=update.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=update.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=updates-http.cdn-apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=updates.cdn-apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=vimeo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=vimeocdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=vkvideo.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=windowsupdate.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=windowsupdate.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=wink.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=youku.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=youtu.be match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=youtube-nocookie.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=youtube.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=youtubei.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=ytimg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
 
 /ip firewall address-list
-
 
 add address=172.22.10.0/24 list=LAN
 add address=172.22.200.0/24 list=LAN
 add address=172.22.210.0/24 list=LAN
 add address=172.22.220.0/24 list=LAN
 add address=172.22.230.0/24 list=LAN
-
 
 add list=UPLINK_BALANCED address=172.22.10.0/25
 add list=UPLINK_LANDLINE address=172.22.10.128/26
@@ -181,59 +310,59 @@ add chain=forward action=drop
 
 /ip firewall mangle
 
-add chain=prerouting action=mark-connection in-interface=ether5 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET-DIRECT"
-add chain=prerouting action=mark-connection in-interface=ether6 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK-DIRECT"
-add chain=prerouting action=mark-connection in-interface=ether7 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-MAGTICOM-DIRECT"
+add chain=prerouting action=mark-connection in-interface=ether5 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET-DIRECT"
+add chain=prerouting action=mark-connection in-interface=ether6 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT"
+add chain=prerouting action=mark-connection in-interface=ether7 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=217.160.70.42/32 connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET-DIRECT" disabled=no
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=213.202.211.221/32 connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK-DIRECT" disabled=no
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=81.169.136.222/32 connection-state=new connection-mark=no-mark new-connection-mark="WAN-MAGTICOM-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=217.160.70.42/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=213.202.211.221/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=81.169.136.222/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT" disabled=no
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" per-connection-classifier=both-addresses:2/0 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" per-connection-classifier=both-addresses:2/1 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" per-connection-classifier=both-addresses:2/0 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" per-connection-classifier=both-addresses:2/1 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-MAGTICOM" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-MAGTICOM" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="WAN-MAGTICOM" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_LANDLINE dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_VSATDISH dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-dn"
 
-add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="WAN-HERETNET" new-routing-mark="WAN-HERETNET"
-add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="WAN-STARLINK" new-routing-mark="WAN-STARLINK"
-add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="WAN-MAGTICOM" new-routing-mark="WAN-MAGTICOM"
+add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="CM-HERETNET" new-routing-mark="RM-HERETNET"
+add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="CM-STARLINK" new-routing-mark="RM-STARLINK"
+add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="CM-MAGTICOM" new-routing-mark="RM-MAGTICOM"
 
-add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="WAN-HERETNET-DIRECT" new-routing-mark="WAN-HERETNET-DIRECT"
-add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="WAN-STARLINK-DIRECT" new-routing-mark="WAN-STARLINK-DIRECT"
-add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="WAN-MAGTICOM-DIRECT" new-routing-mark="WAN-MAGTICOM-DIRECT"
+add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="CM-HERETNET-DIRECT" new-routing-mark="RM-HERETNET-DIRECT"
+add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="CM-STARLINK-DIRECT" new-routing-mark="RM-STARLINK-DIRECT"
+add chain=prerouting action=mark-routing in-interface-list=LAN src-address-list=LAN dst-address-list=!LAN connection-mark="CM-MAGTICOM-DIRECT" new-routing-mark="RM-MAGTICOM-DIRECT"
 
-add chain=output action=mark-routing dst-address-list=!LAN connection-mark="WAN-HERETNET-DIRECT" new-routing-mark="WAN-HERETNET-DIRECT"
-add chain=output action=mark-routing dst-address-list=!LAN connection-mark="WAN-STARLINK-DIRECT" new-routing-mark="WAN-STARLINK-DIRECT"
-add chain=output action=mark-routing dst-address-list=!LAN connection-mark="WAN-MAGTICOM-DIRECT" new-routing-mark="WAN-MAGTICOM-DIRECT"
+add chain=output action=mark-routing dst-address-list=!LAN connection-mark="CM-HERETNET-DIRECT" new-routing-mark="RM-HERETNET-DIRECT"
+add chain=output action=mark-routing dst-address-list=!LAN connection-mark="CM-STARLINK-DIRECT" new-routing-mark="RM-STARLINK-DIRECT"
+add chain=output action=mark-routing dst-address-list=!LAN connection-mark="CM-MAGTICOM-DIRECT" new-routing-mark="RM-MAGTICOM-DIRECT"
 
 /ip firewall nat
 
@@ -245,33 +374,33 @@ set discover-interface-list=MANAGEMENT
 
 /ip route
 
-add dst-address=217.160.70.42/32 gateway=ether5 comment="WAN-HERETNET-health-check"
-add dst-address=217.160.70.42/32 blackhole distance=250 comment="BLACKHOLE-HERETNET-health-check"
-add dst-address=213.202.211.221/32 gateway=ether6 comment="WAN-STARLINK-health-check"
-add dst-address=213.202.211.221/32 blackhole distance=250 comment="BLACKHOLE-STARLINK-health-check"
-add dst-address=81.169.136.222/32 gateway=ether7 comment="WAN-MAGTICOM-health-check"
-add dst-address=81.169.136.222/32 blackhole distance=250 comment="BLACKHOLE-MAGTICOM-health-check"
-add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=main comment="WAN-HERETNET-main" disabled=no
-add dst-address=0.0.0.0/0 gateway=ether6 distance=2 routing-table=main comment="WAN-STARLINK-main" disabled=yes
-add dst-address=0.0.0.0/0 gateway=ether7 distance=3 routing-table=main comment="WAN-MAGTICOM-main" disabled=yes
+add dst-address=217.160.70.42/32 gateway=ether5 comment="RT-HERETNET-health-check"
+add dst-address=217.160.70.42/32 blackhole distance=250 comment="BLACKHOLE-RT-HERETNET-health-check"
+add dst-address=213.202.211.221/32 gateway=ether6 comment="RT-STARLINK-health-check"
+add dst-address=213.202.211.221/32 blackhole distance=250 comment="BLACKHOLE-RT-STARLINK-health-check"
+add dst-address=81.169.136.222/32 gateway=ether7 comment="RT-MAGTICOM-health-check"
+add dst-address=81.169.136.222/32 blackhole distance=250 comment="BLACKHOLE-RT-MAGTICOM-health-check"
+add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=main comment="RT-HERETNET-main" disabled=no
+add dst-address=0.0.0.0/0 gateway=ether6 distance=2 routing-table=main comment="RT-STARLINK-main" disabled=yes
+add dst-address=0.0.0.0/0 gateway=ether7 distance=3 routing-table=main comment="RT-MAGTICOM-main" disabled=yes
 
-add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=WAN-HERETNET comment="WAN-HERETNET-uplink" disabled=no
-add dst-address=0.0.0.0/0 gateway=ether6 distance=2 routing-table=WAN-HERETNET comment="WAN-STARLINK-uplink" disabled=yes
-add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=WAN-HERETNET comment="BLACKHOLE-HERETNET-uplink"
+add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=RM-HERETNET comment="RT-HERETNET-uplink" disabled=no
+add dst-address=0.0.0.0/0 gateway=ether6 distance=2 routing-table=RM-HERETNET comment="RT-STARLINK-uplink" disabled=yes
+add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=RM-HERETNET comment="BLACKHOLE-RT-HERETNET-uplink"
 
-add dst-address=0.0.0.0/0 gateway=ether6 distance=1 routing-table=WAN-STARLINK comment="WAN-STARLINK-uplink" disabled=yes
-add dst-address=0.0.0.0/0 gateway=ether5 distance=2 routing-table=WAN-STARLINK comment="WAN-HERETNET-uplink" disabled=no
-add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=WAN-STARLINK comment="BLACKHOLE-STARLINK-uplink"
+add dst-address=0.0.0.0/0 gateway=ether6 distance=1 routing-table=RM-STARLINK comment="RT-STARLINK-uplink" disabled=yes
+add dst-address=0.0.0.0/0 gateway=ether5 distance=2 routing-table=RM-STARLINK comment="RT-HERETNET-uplink" disabled=no
+add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=RM-STARLINK comment="BLACKHOLE-RT-STARLINK-uplink"
 
-add dst-address=0.0.0.0/0 gateway=ether7 distance=1 routing-table=WAN-MAGTICOM comment="WAN-MAGTICOM-uplink" disabled=yes
-add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=WAN-MAGTICOM comment="BLACKHOLE-MAGTICOM-uplink"
+add dst-address=0.0.0.0/0 gateway=ether7 distance=1 routing-table=RM-MAGTICOM comment="RT-MAGTICOM-uplink" disabled=yes
+add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=RM-MAGTICOM comment="BLACKHOLE-RT-MAGTICOM-uplink"
 
-add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=WAN-HERETNET-DIRECT comment="WAN-HERETNET-direct"
-add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=WAN-HERETNET-DIRECT comment="BLACKHOLE-HERETNET-direct"
-add dst-address=0.0.0.0/0 gateway=ether6 distance=1 routing-table=WAN-STARLINK-DIRECT comment="WAN-STARLINK-direct"
-add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=WAN-STARLINK-DIRECT comment="BLACKHOLE-STARLINK-direct"
-add dst-address=0.0.0.0/0 gateway=ether7 distance=1 routing-table=WAN-MAGTICOM-DIRECT comment="WAN-MAGTICOM-direct"
-add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=WAN-MAGTICOM-DIRECT comment="BLACKHOLE-MAGTICOM-direct"
+add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=RM-HERETNET-DIRECT comment="RT-HERETNET-direct"
+add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=RM-HERETNET-DIRECT comment="BLACKHOLE-RT-HERETNET-direct"
+add dst-address=0.0.0.0/0 gateway=ether6 distance=1 routing-table=RM-STARLINK-DIRECT comment="RT-STARLINK-direct"
+add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=RM-STARLINK-DIRECT comment="BLACKHOLE-RT-STARLINK-direct"
+add dst-address=0.0.0.0/0 gateway=ether7 distance=1 routing-table=RM-MAGTICOM-DIRECT comment="RT-MAGTICOM-direct"
+add dst-address=0.0.0.0/0 blackhole distance=250 routing-table=RM-MAGTICOM-DIRECT comment="BLACKHOLE-RT-MAGTICOM-direct"
 
 /ip settings
 
@@ -285,19 +414,19 @@ set disable-ipv6=yes forward=no accept-router-advertisements=no
 
 add interface=ether5 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether5" script="\n\
 :if (\$bound=1) do={\n\
-  /ip route set [find where comment~\"^WAN-HERETNET\"] gateway=(\$\"gateway-address\" . \"%ether5\")\n\
+  /ip route set [find where comment~\"^RT-HERETNET\"] gateway=(\$\"gateway-address\" . \"%ether5\")\n\
 }\n\
 "
 
 add interface=ether6 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether6" script="\n\
 :if (\$bound=1) do={\n\
-  /ip route set [find where comment~\"^WAN-STARLINK\"] gateway=(\$\"gateway-address\" . \"%ether6\")\n\
+  /ip route set [find where comment~\"^RT-STARLINK\"] gateway=(\$\"gateway-address\" . \"%ether6\")\n\
 }\n\
 "
 
 add interface=ether7 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether7" script="\n\
 :if (\$bound=1) do={\n\
-  /ip route set [find where comment~\"^WAN-MAGTICOM\"] gateway=(\$\"gateway-address\" . \"%ether7\")\n\
+  /ip route set [find where comment~\"^RT-MAGTICOM\"] gateway=(\$\"gateway-address\" . \"%ether7\")\n\
 }\n\
 "
 
@@ -337,6 +466,18 @@ set allowed-interface-list=MANAGEMENT
 /tool mac-server mac-winbox
 
 set allowed-interface-list=MANAGEMENT
+
+/ip traffic-flow
+
+set enabled=yes interfaces=vlan10,vlan200,vlan210,vlan220,vlan230,ether5,ether6,ether7 active-flow-timeout=5m inactive-flow-timeout=30s
+
+/ip traffic-flow ipfix
+
+set bytes=yes dst-address=yes dst-address-mask=yes dst-mac-address=yes dst-port=yes first-forwarded=yes gateway=yes icmp-code=yes icmp-type=yes igmp-type=yes in-interface=yes ip-header-length=yes ip-total-length=yes ipv6-flow-label=yes is-multicast=yes last-forwarded=yes nat-dst-address=yes nat-dst-port=yes nat-events=yes nat-src-address=yes nat-src-port=yes out-interface=yes packets=yes protocol=yes src-address=yes src-address-mask=yes src-mac-address=yes src-port=yes sys-init-time=yes tcp-ack-num=yes tcp-flags=yes tcp-seq-num=yes tcp-window-size=yes tos=yes ttl=yes udp-length=yes
+
+/ip traffic-flow target
+
+add dst-address=172.22.10.2 port=4444 version=ipfix
 
 /tool netwatch
 
@@ -390,14 +531,14 @@ add name=wan-health-check policy=read,write,test source="\n\
         :if (\$HERETNET_status = \"up\") do={\n\
           :if (\$STARLINK_status = \"up\") do={\n\
             # HERETNET-UP-STARLINK-UP\n\
-            /ip route set [find where comment~\"^WAN-HERETNET-(main|uplink)\"] disabled=no\n\
-            /ip route set [find where comment~\"^WAN-STARLINK-(main|uplink)\"] disabled=no\n\
-            /ip route set [find where comment~\"^WAN-MAGTICOM-(main|uplink)\"] disabled=yes\n\
+            /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=no\n\
+            /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=no\n\
+            /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-UP\"] disabled=no\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-dn\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-UP\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-dn\"] disabled=yes\n\
-            /ip firewall connection remove [find where connection-mark=\"WAN-MAGTICOM\"]\n\
+            /ip firewall connection remove [find where connection-mark=\"CM-MAGTICOM\"]\n\
 \n\
             :local MAGTICOM_address [:tostr [/ip dhcp-client get [find where interface=ether7] address]]\n\
 \n\
@@ -407,15 +548,15 @@ add name=wan-health-check policy=read,write,test source="\n\
             }\n\
           } else={\n\
             # HERETNET-UP-STARLINK-dn\n\
-            /ip route set [find where comment~\"^WAN-HERETNET-(main|uplink)\"] disabled=no\n\
-            /ip route set [find where comment~\"^WAN-STARLINK-(main|uplink)\"] disabled=yes\n\
-            /ip route set [find where comment~\"^WAN-MAGTICOM-(main|uplink)\"] disabled=yes\n\
+            /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=no\n\
+            /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
+            /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-UP\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-dn\"] disabled=no\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-UP\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-dn\"] disabled=yes\n\
-            /ip firewall connection remove [find where connection-mark=\"WAN-STARLINK\"]\n\
-            /ip firewall connection remove [find where connection-mark=\"WAN-MAGTICOM\"]\n\
+            /ip firewall connection remove [find where connection-mark=\"CM-STARLINK\"]\n\
+            /ip firewall connection remove [find where connection-mark=\"CM-MAGTICOM\"]\n\
 \n\
             :local STARLINK_address [:tostr [/ip dhcp-client get [find where interface=ether6] address]]\n\
 \n\
@@ -434,15 +575,15 @@ add name=wan-health-check policy=read,write,test source="\n\
         } else={\n\
           :if (\$STARLINK_status = \"up\") do={\n\
             # HERETNET-dn-STARLINK-UP\n\
-            /ip route set [find where comment~\"^WAN-HERETNET-(main|uplink)\"] disabled=yes\n\
-            /ip route set [find where comment~\"^WAN-STARLINK-(main|uplink)\"] disabled=no\n\
-            /ip route set [find where comment~\"^WAN-MAGTICOM-(main|uplink)\"] disabled=yes\n\
+            /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
+            /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=no\n\
+            /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-UP\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-dn\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-UP\"] disabled=no\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-dn\"] disabled=yes\n\
-            /ip firewall connection remove [find where connection-mark=\"WAN-HERETNET\"]\n\
-            /ip firewall connection remove [find where connection-mark=\"WAN-MAGTICOM\"]\n\
+            /ip firewall connection remove [find where connection-mark=\"CM-HERETNET\"]\n\
+            /ip firewall connection remove [find where connection-mark=\"CM-MAGTICOM\"]\n\
 \n\
             :local HERETNET_address [:tostr [/ip dhcp-client get [find where interface=ether5] address]]\n\
 \n\
@@ -459,15 +600,15 @@ add name=wan-health-check policy=read,write,test source="\n\
             }\n\
           } else={\n\
             # HERETNET-dn-STARLINK-dn\n\
-            /ip route set [find where comment~\"^WAN-HERETNET-(main|uplink)\"] disabled=yes\n\
-            /ip route set [find where comment~\"^WAN-STARLINK-(main|uplink)\"] disabled=yes\n\
-            /ip route set [find where comment~\"^WAN-MAGTICOM-(main|uplink)\"] disabled=no\n\
+            /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
+            /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
+            /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=no\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-UP\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-UP-STARLINK-dn\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-UP\"] disabled=yes\n\
             /ip firewall mangle set [/ip firewall mangle find where comment=\"UPLINK-HERETNET-dn-STARLINK-dn\"] disabled=no\n\
-            /ip firewall connection remove [find where connection-mark=\"WAN-HERETNET\"]\n\
-            /ip firewall connection remove [find where connection-mark=\"WAN-STARLINK\"]\n\
+            /ip firewall connection remove [find where connection-mark=\"CM-HERETNET\"]\n\
+            /ip firewall connection remove [find where connection-mark=\"CM-STARLINK\"]\n\
 \n\
             :local HERETNET_address [:tostr [/ip dhcp-client get [find where interface=ether5] address]]\n\
 \n\
@@ -524,7 +665,7 @@ add name=wan-dst-learn policy=read,write source="\n\
         # LAN-originated internet connections carry exactly one of these marks; ISOLATED, LAN-to-LAN,\n\
         # router-local, health-check (-DIRECT) and inbound connections do not.\n\
         :local seen ({})\n\
-        :foreach c in=[/ip firewall connection find where (connection-mark=\"WAN-HERETNET\" or connection-mark=\"WAN-STARLINK\" or connection-mark=\"WAN-MAGTICOM\")] do={\n\
+        :foreach c in=[/ip firewall connection find where (connection-mark=\"CM-HERETNET\" or connection-mark=\"CM-STARLINK\" or connection-mark=\"CM-MAGTICOM\")] do={\n\
           :do {\n\
             :local cd [/ip firewall connection get \$c]\n\
             :local id [:tostr \$c]\n\
