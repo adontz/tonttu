@@ -271,7 +271,6 @@ add chain=input action=accept    dst-address=127.0.0.1
 add chain=input action=accept    in-interface=vlan10
 add chain=input action=accept    protocol=udp dst-port=53,67,123 in-interface-list=LAN
 add chain=input action=accept    protocol=tcp dst-port=53 in-interface-list=LAN
-add chain=input action=accept    protocol=tcp dst-port=22
 add chain=input action=drop
 
 add chain=forward action=accept  connection-state=established,related,untracked
@@ -290,9 +289,9 @@ add chain=prerouting action=mark-connection in-interface=ether5 src-address-list
 add chain=prerouting action=mark-connection in-interface=ether6 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT"
 add chain=prerouting action=mark-connection in-interface=ether7 src-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=195.54.178.41/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET-DIRECT" disabled=no
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=151.101.193.143/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT" disabled=no
-add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=81.95.160.48/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=51.158.1.21/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=108.61.210.117/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=141.95.207.211/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT" disabled=no
 
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
@@ -411,12 +410,12 @@ set discover-interface-list=MANAGEMENT
 
 /ip route
 
-add dst-address=195.54.178.41/32 gateway=ether5 comment="RT-HERETNET-health-check"
-add dst-address=195.54.178.41/32 blackhole distance=250 comment="BLACKHOLE-RT-HERETNET-health-check"
-add dst-address=151.101.193.143/32 gateway=ether6 comment="RT-STARLINK-health-check"
-add dst-address=151.101.193.143/32 blackhole distance=250 comment="BLACKHOLE-RT-STARLINK-health-check"
-add dst-address=81.95.160.48/32 gateway=ether7 comment="RT-MAGTICOM-health-check"
-add dst-address=81.95.160.48/32 blackhole distance=250 comment="BLACKHOLE-RT-MAGTICOM-health-check"
+add dst-address=51.158.1.21/32 gateway=ether5 comment="RT-HERETNET-health-check"
+add dst-address=51.158.1.21/32 blackhole distance=250 comment="BLACKHOLE-RT-HERETNET-health-check"
+add dst-address=108.61.210.117/32 gateway=ether6 comment="RT-STARLINK-health-check"
+add dst-address=108.61.210.117/32 blackhole distance=250 comment="BLACKHOLE-RT-STARLINK-health-check"
+add dst-address=141.95.207.211/32 gateway=ether7 comment="RT-MAGTICOM-health-check"
+add dst-address=141.95.207.211/32 blackhole distance=250 comment="BLACKHOLE-RT-MAGTICOM-health-check"
 add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=main comment="RT-HERETNET-main" disabled=no
 add dst-address=0.0.0.0/0 gateway=ether6 distance=2 routing-table=main comment="RT-STARLINK-main" disabled=yes
 add dst-address=0.0.0.0/0 gateway=ether7 distance=3 routing-table=main comment="RT-MAGTICOM-main" disabled=yes
@@ -452,24 +451,18 @@ set disable-ipv6=yes forward=no accept-router-advertisements=no
 add interface=ether5 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether5" script="\n\
 :if (\$bound=1) do={\n\
   /ip route set [find where comment~\"^RT-HERETNET\"] gateway=(\$\"gateway-address\" . \"%ether5\")\n\
-} else={\n\
-  /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
 }\n\
 "
 
 add interface=ether6 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether6" script="\n\
 :if (\$bound=1) do={\n\
   /ip route set [find where comment~\"^RT-STARLINK\"] gateway=(\$\"gateway-address\" . \"%ether6\")\n\
-} else={\n\
-  /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
 }\n\
 "
 
 add interface=ether7 add-default-route=no use-peer-dns=no use-peer-ntp=no comment="ether7" script="\n\
 :if (\$bound=1) do={\n\
   /ip route set [find where comment~\"^RT-MAGTICOM\"] gateway=(\$\"gateway-address\" . \"%ether7\")\n\
-} else={\n\
-  /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
 }\n\
 "
 
@@ -534,9 +527,9 @@ add dst-address=172.22.10.2 port=4444 version=ipfix
 
 /tool netwatch
 
-add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="HERETNET_health_check" host=195.54.178.41
-add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="STARLINK_health_check" host=151.101.193.143
-add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="MAGTICOM_health_check" host=81.95.160.48
+add type=icmp startup-delay=5s interval=5s packet-size=64 packet-count=3 packet-interval=100ms thr-avg=1s timeout=1s comment="HERETNET_health_check" host=51.158.1.21
+add type=icmp startup-delay=5s interval=5s packet-size=64 packet-count=3 packet-interval=100ms thr-avg=1s timeout=1s comment="STARLINK_health_check" host=108.61.210.117
+add type=icmp startup-delay=60s interval=60s packet-size=64 packet-count=3 packet-interval=100ms thr-avg=1s timeout=1s comment="MAGTICOM_health_check" host=141.95.207.211
 
 /system clock
 
@@ -574,19 +567,20 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
       :set nextWanStatusLastTime \"UNDEFINED\"\n\
     }\n\
 \n\
+    \n\
     :local statusTextHERETNET [/tool netwatch get [find where comment=(\"HERETNET_health_check\")] status]\n\
-    :local statusTextSTARLINK [/tool netwatch get [find where comment=(\"STARLINK_health_check\")] status]\n\
     :local statusTimeHERETNET [/tool netwatch get [find where comment=(\"HERETNET_health_check\")] since]\n\
+    :local statusTextSTARLINK [/tool netwatch get [find where comment=(\"STARLINK_health_check\")] status]\n\
     :local statusTimeSTARLINK [/tool netwatch get [find where comment=(\"STARLINK_health_check\")] since]\n\
-    :local nextWanStatusText (\"HERETNET-\" . \$statusTextHERETNET . \"-STARLINK-\" . \$statusTextSTARLINK)\n\
-    :local nextWanStatusTime (\"HERETNET-\" . \$statusTimeHERETNET . \"-STARLINK-\" . \$statusTimeSTARLINK)\n\
+    :local statusTextMAGTICOM [/tool netwatch get [find where comment=(\"MAGTICOM_health_check\")] status]\n\
+    :local statusTimeMAGTICOM [/tool netwatch get [find where comment=(\"MAGTICOM_health_check\")] since]\n\
+    :local nextWanStatusText (\"/\" . \$statusTextHERETNET .\"/\" . \$statusTextSTARLINK .\"/\" . \$statusTextMAGTICOM . \"/\")\n\
+    :local nextWanStatusTime (\"/\" . \$statusTimeHERETNET .\"/\" . \$statusTimeSTARLINK .\"/\" . \$statusTimeMAGTICOM . \"/\")\n\
 \n\
     :if (\$nextWanStatusLastTime != \$nextWanStatusTime) do={\n\
       :set nextWanStatusLastTime \$nextWanStatusTime\n\
       :set nextWanStatusCounter 0\n\
     }\n\
-\n\
-    :local notificationText \"\"\n\
 \n\
     :if (\$prevWanStatusText != \$nextWanStatusText) do={\n\
       :set nextWanStatusCounter (\$nextWanStatusCounter + 1)\n\
@@ -597,8 +591,6 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
           :if (\$statusTextSTARLINK = \"up\") do={\n\
             # HERETNET-UP-STARLINK-UP\n\
             :log warning \"HERETNET-UP-STARLINK-UP\"\n\
-\n\
-            :set notificationText \"HERETNET is UP, STARLINK is UP.\"\n\
 \n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=no\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=no\n\
@@ -618,8 +610,6 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
           } else={\n\
             # HERETNET-UP-STARLINK-dn\n\
             :log warning \"HERETNET-UP-STARLINK-dn\"\n\
-\n\
-            :set notificationText \"HERETNET is UP, STARLINK is down.\"\n\
 \n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=no\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
@@ -650,8 +640,6 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
             # HERETNET-dn-STARLINK-UP\n\
             :log warning \"HERETNET-dn-STARLINK-UP\"\n\
 \n\
-            :set notificationText \"HERETNET is down, STARLINK is UP.\"\n\
-            \n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=no\n\
             /ip route set [find where comment~\"^RT-MAGTICOM-(main|uplink)\"] disabled=yes\n\
@@ -678,8 +666,6 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
           } else={\n\
             # HERETNET-dn-STARLINK-dn\n\
             :log warning \"HERETNET-dn-STARLINK-dn\"\n\
-\n\
-            :set notificationText \"HERETNET is down, STARLINK is down.\"\n\
 \n\
             /ip route set [find where comment~\"^RT-HERETNET-(main|uplink)\"] disabled=yes\n\
             /ip route set [find where comment~\"^RT-STARLINK-(main|uplink)\"] disabled=yes\n\
@@ -712,15 +698,32 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
 \n\
         :delay 1\n\
 \n\
-        :if (:notificationText != \"\") do {\n\
-          :local notificationBody [:serialize to=json value={\"chat_id\"=-1005849742705; text=\"\$notificationText\"}]\n\
+        :local notificationText \"\"\n\
 \n\
-          /tool fetch url=\"https://api.telegram.org/bot9045701386:AAG0E0U6fwce3O0VfAm-Opiv0wNwF-jtkfo/sendMessage\" \\\n\
-              http-method=post \\\n\
-              http-header-field=\"Content-Type: application/json\" \\\n\
-              http-data=\$notificationBody \\\n\
-              output=none\n\
+        \n\
+        :if (\$statusTextHERETNET = \"up\") do={\n\
+          :set notificationText (\$notificationText . \"\\E2\\9C\\85 HERETNET is UP\\0D\\0A\")\n\
+        } else={\n\
+          :set notificationText (\$notificationText . \"\\E2\\9D\\8C HERETNET is down\\0D\\0A\")\n\
         }\n\
+        :if (\$statusTextSTARLINK = \"up\") do={\n\
+          :set notificationText (\$notificationText . \"\\E2\\9C\\85 STARLINK is UP\\0D\\0A\")\n\
+        } else={\n\
+          :set notificationText (\$notificationText . \"\\E2\\9D\\8C STARLINK is down\\0D\\0A\")\n\
+        }\n\
+        :if (\$statusTextMAGTICOM = \"up\") do={\n\
+          :set notificationText (\$notificationText . \"\\E2\\9C\\85 MAGTICOM is UP\\0D\\0A\")\n\
+        } else={\n\
+          :set notificationText (\$notificationText . \"\\E2\\9D\\8C MAGTICOM is down\\0D\\0A\")\n\
+        }\n\
+\n\
+        :local notificationBody [:serialize to=json value={\"chat_id\"=-1005849742705; text=\"\$notificationText\"}]\n\
+\n\
+        /tool fetch url=\"https://api.telegram.org/bot9045701386:AAG0E0U6fwce3O0VfAm-Opiv0wNwF-jtkfo/sendMessage\" \\\n\
+            http-method=post \\\n\
+            http-header-field=\"Content-Type: application/json\" \\\n\
+            http-data=\$notificationBody \\\n\
+            output=none\n\
       }\n\
     }\n\
 \n\

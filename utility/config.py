@@ -31,7 +31,11 @@ class ConfigJsonWanPort:
     upload_speed: Annotated[int, Field(ge=1)]  # Mbit/s
     download_speed: Annotated[int, Field(ge=1)]  # Mbit/s
     mode: Optional[str] = None
-    health_check_target: Optional[str] = None
+    # fra-de-ping.vultr.com
+    # ping.online.net
+    # proof.ovh.net
+    health_check_target: Optional[IPv4Address] = None
+    health_check_interval: Optional[int] = None
     dst_domains: list[str] = Field(default_factory=list)
     dst_addresses: list[IPv4Network] = Field(default_factory=list)
     local_networks: list[IPv4Network] = Field(default_factory=list)
@@ -97,7 +101,8 @@ class ConfigDataWanPort:
     name: str
     upload_speed: int
     download_speed: int
-    health_check_target: str
+    health_check_target: IPv4Address
+    health_check_interval: int
     dst_domains: list[str]
     dst_addresses: list[IPv4Network]
     local_networks: list[IPv4Network]
@@ -178,6 +183,7 @@ def load_config(path: str) -> ConfigData:
                 port_json.upload_speed,
                 port_json.download_speed,
                 port_json.health_check_target,
+                port_json.health_check_interval,
                 port_json.dst_domains,
                 port_json.dst_addresses,
                 port_json.local_networks,

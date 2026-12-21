@@ -128,7 +128,8 @@
             "mode": "LANDLINE",
             "upload_speed": 100,
             "download_speed": 100,
-            "health_check_target": "195.54.178.41",
+            "health_check_target": "51.158.1.21",
+            "health_check_interval": 5,
             "dst_domains": [],
             "dst_addresses": []
         },
@@ -138,7 +139,8 @@
             "mode": "VSATDISH",
             "upload_speed": 10,
             "download_speed": 200,
-            "health_check_target": "151.101.193.143",
+            "health_check_target": "108.61.210.117",
+            "health_check_interval": 5,
             "local_networks": [
                 "192.168.100.1/32"
             ],
@@ -286,7 +288,8 @@
             "mode": "MOBILE5G",
             "upload_speed": 200,
             "download_speed": 200,
-            "health_check_target": "81.95.160.48"
+            "health_check_target": "141.95.207.211",
+            "health_check_interval": 60
         },
         "ether8": {
             "type": "LAN",

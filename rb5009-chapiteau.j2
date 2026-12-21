@@ -114,7 +114,6 @@ add chain=input action=accept    dst-address=127.0.0.1
 add chain=input action=accept    in-interface=vlan{{ config.vlans["MANAGEMENT"].id }}
 add chain=input action=accept    protocol=udp dst-port=53,67,123 in-interface-list=LAN
 add chain=input action=accept    protocol=tcp dst-port=53 in-interface-list=LAN
-add chain=input action=accept    protocol=tcp dst-port=22
 add chain=input action=drop
 
 add chain=forward action=accept  connection-state=established,related,untracked
@@ -257,8 +256,6 @@ set disable-ipv6=yes forward=no accept-router-advertisements=no
 add interface={{ wan_port_name }} add-default-route=no use-peer-dns=no use-peer-ntp=no comment="{{ wan_port_name }}" script="{% script %}
 :if ($bound=1) do={
   /ip route set [find where comment~"^RT-{{ wan_port_data.name }}"] gateway=($"gateway-address" . "%{{ wan_port_name }}")
-} else={
-  /ip route set [find where comment~"^RT-{{ wan_port_data.name }}-(main|uplink)"] disabled=yes
 }
 {%- endscript %}"
 {% endfor %}
@@ -319,7 +316,7 @@ set enabled=no
 
 /tool netwatch
 {% for wan_port_name, wan_port_data in config.wan_ports.items() %}
-add type=icmp interval=5s packet-count=3 packet-interval=100ms thr-avg=1s packet-size=64 startup-delay=15s timeout=1s comment="{{ wan_port_data.name }}_health_check" host={{ wan_port_data.health_check_target }} 
+add type=icmp startup-delay={{ wan_port_data.health_check_interval }}s interval={{ wan_port_data.health_check_interval }}s packet-size=64 packet-count=3 packet-interval=100ms thr-avg=1s timeout=1s comment="{{ wan_port_data.name }}_health_check" host={{ wan_port_data.health_check_target }} 
 {%- endfor %}
 
 /system clock
@@ -358,19 +355,17 @@ add name=wan-health-check policy=read,write,policy,test source="{% script %}
       :set nextWanStatusLastTime "UNDEFINED"
     }
 
-    :local statusText{{ config.uplinks["LANDLINE"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["LANDLINE"].name }}_health_check")] status]
-    :local statusText{{ config.uplinks["VSATDISH"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["VSATDISH"].name }}_health_check")] status]
-    :local statusTime{{ config.uplinks["LANDLINE"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["LANDLINE"].name }}_health_check")] since]
-    :local statusTime{{ config.uplinks["VSATDISH"].name }} [/tool netwatch get [find where comment=("{{ config.uplinks["VSATDISH"].name }}_health_check")] since]
-    :local nextWanStatusText ("{{ config.uplinks["LANDLINE"].name }}-" . $statusText{{ config.uplinks["LANDLINE"].name }} . "-{{ config.uplinks["VSATDISH"].name }}-" . $statusText{{ config.uplinks["VSATDISH"].name }})
-    :local nextWanStatusTime ("{{ config.uplinks["LANDLINE"].name }}-" . $statusTime{{ config.uplinks["LANDLINE"].name }} . "-{{ config.uplinks["VSATDISH"].name }}-" . $statusTime{{ config.uplinks["VSATDISH"].name }})
+    {% for uplink_name, uplink_data in config.uplinks.items() %}
+    :local statusText{{ uplink_data.name }} [/tool netwatch get [find where comment=("{{ uplink_data.name }}_health_check")] status]
+    :local statusTime{{ uplink_data.name }} [/tool netwatch get [find where comment=("{{ uplink_data.name }}_health_check")] since]
+    {%- endfor %}
+    :local nextWanStatusText ({% for uplink_name, uplink_data in config.uplinks.items() %}"/" . $statusText{{ uplink_data.name }} .{% endfor %} "/")
+    :local nextWanStatusTime ({% for uplink_name, uplink_data in config.uplinks.items() %}"/" . $statusTime{{ uplink_data.name }} .{% endfor %} "/")
 
     :if ($nextWanStatusLastTime != $nextWanStatusTime) do={
       :set nextWanStatusLastTime $nextWanStatusTime
       :set nextWanStatusCounter 0
     }
-
-    :local notificationText ""
 
     :if ($prevWanStatusText != $nextWanStatusText) do={
       :set nextWanStatusCounter ($nextWanStatusCounter + 1)
@@ -381,8 +376,6 @@ add name=wan-health-check policy=read,write,policy,test source="{% script %}
           :if ($statusText{{ config.uplinks["VSATDISH"].name }} = "up") do={
             # {{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP
             :log warning "{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-UP"
-
-            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is UP, {{ config.uplinks["VSATDISH"].name }} is UP."
 
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=no
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=no
@@ -402,8 +395,6 @@ add name=wan-health-check policy=read,write,policy,test source="{% script %}
           } else={
             # {{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-dn
             :log warning "{{ config.uplinks["LANDLINE"].name }}-UP-{{ config.uplinks["VSATDISH"].name }}-dn"
-
-            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is UP, {{ config.uplinks["VSATDISH"].name }} is down."
 
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=no
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=yes
@@ -434,8 +425,6 @@ add name=wan-health-check policy=read,write,policy,test source="{% script %}
             # {{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-UP
             :log warning "{{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-UP"
 
-            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is down, {{ config.uplinks["VSATDISH"].name }} is UP."
-            
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=yes
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=no
             /ip route set [find where comment~"^RT-{{ config.uplinks["MOBILE5G"].name }}-(main|uplink)"] disabled=yes
@@ -462,8 +451,6 @@ add name=wan-health-check policy=read,write,policy,test source="{% script %}
           } else={
             # {{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-dn
             :log warning "{{ config.uplinks["LANDLINE"].name }}-dn-{{ config.uplinks["VSATDISH"].name }}-dn"
-
-            :set notificationText "{{ config.uplinks["LANDLINE"].name }} is down, {{ config.uplinks["VSATDISH"].name }} is down."
 
             /ip route set [find where comment~"^RT-{{ config.uplinks["LANDLINE"].name }}-(main|uplink)"] disabled=yes
             /ip route set [find where comment~"^RT-{{ config.uplinks["VSATDISH"].name }}-(main|uplink)"] disabled=yes
@@ -496,15 +483,24 @@ add name=wan-health-check policy=read,write,policy,test source="{% script %}
 
         :delay 1
 
-        :if (:notificationText != "") do {
-          :local notificationBody [:serialize to=json value={"chat_id"={{ config.telegram.chat_id }}; text="$notificationText"}]
+        :local notificationText ""
 
-          /tool fetch url="https://api.telegram.org/bot{{ config.telegram.api_token }}/sendMessage" \
-              http-method=post \
-              http-header-field="Content-Type: application/json" \
-              http-data=$notificationBody \
-              output=none
+        # https://www.openutilitytools.com/tools/encoding-codepoint-utf-converter/
+        {% for uplink_name, uplink_data in config.uplinks.items() %}
+        :if ($statusText{{ uplink_data.name }} = "up") do={
+          :set notificationText ($notificationText . "\E2\9C\85 {{ uplink_data.name }} is UP\0D\0A")
+        } else={
+          :set notificationText ($notificationText . "\E2\9D\8C {{ uplink_data.name }} is down\0D\0A")
         }
+        {%- endfor %}
+
+        :local notificationBody [:serialize to=json value={"chat_id"={{ config.telegram.chat_id }}; text="$notificationText"}]
+
+        /tool fetch url="https://api.telegram.org/bot{{ config.telegram.api_token }}/sendMessage" \
+            http-method=post \
+            http-header-field="Content-Type: application/json" \
+            http-data=$notificationBody \
+            output=none
       }
     }
 
