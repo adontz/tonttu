@@ -488,9 +488,9 @@ add name=wan-health-check policy=read,write,policy,test source="{% script %}
         # https://www.openutilitytools.com/tools/encoding-codepoint-utf-converter/
         {% for uplink_name, uplink_data in config.uplinks.items() %}
         :if ($statusText{{ uplink_data.name }} = "up") do={
-          :set notificationText ($notificationText . "\E2\9C\85 {{ uplink_data.name }} is UP\0D\0A")
+          :set notificationText ($notificationText . "{{ config.status_up_utf8 }} {{ uplink_data.icon_utf8 }}, {{ uplink_data.name }} is UP\0D\0A\0D\0A")
         } else={
-          :set notificationText ($notificationText . "\E2\9D\8C {{ uplink_data.name }} is down\0D\0A")
+          :set notificationText ($notificationText . "{{ config.status_down_utf8 }} {{ uplink_data.icon_utf8 }}, {{ uplink_data.name }} is down\0D\0A\0D\0A")
         }
         {%- endfor %}
 

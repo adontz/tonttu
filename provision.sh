@@ -25,7 +25,7 @@ fi
 "./.venv/bin/python" -m pip install --upgrade black Jinja2 pip pydantic
 "./.venv/bin/python" ./render.py rb5009-chapiteau.json rb5009-chapiteau.j2 rb5009-chapiteau.rsc
 
-ROUTER_IP="192.168.1.192"
+ROUTER_IP="172.22.10.1"
 
 SSH_OPTS=(
     -o StrictHostKeyChecking=no

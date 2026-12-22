@@ -700,21 +700,22 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
 \n\
         :local notificationText \"\"\n\
 \n\
+        # https://www.openutilitytools.com/tools/encoding-codepoint-utf-converter/\n\
         \n\
         :if (\$statusTextHERETNET = \"up\") do={\n\
-          :set notificationText (\$notificationText . \"\\E2\\9C\\85 HERETNET is UP\\0D\\0A\")\n\
+          :set notificationText (\$notificationText . \"\\E2\\9C\\85 \\F0\\9F\\8F\\A0, HERETNET is UP\\0D\\0A\\0D\\0A\")\n\
         } else={\n\
-          :set notificationText (\$notificationText . \"\\E2\\9D\\8C HERETNET is down\\0D\\0A\")\n\
+          :set notificationText (\$notificationText . \"\\E2\\9D\\8C \\F0\\9F\\8F\\A0, HERETNET is down\\0D\\0A\\0D\\0A\")\n\
         }\n\
         :if (\$statusTextSTARLINK = \"up\") do={\n\
-          :set notificationText (\$notificationText . \"\\E2\\9C\\85 STARLINK is UP\\0D\\0A\")\n\
+          :set notificationText (\$notificationText . \"\\E2\\9C\\85 \\F0\\9F\\93\\A1, STARLINK is UP\\0D\\0A\\0D\\0A\")\n\
         } else={\n\
-          :set notificationText (\$notificationText . \"\\E2\\9D\\8C STARLINK is down\\0D\\0A\")\n\
+          :set notificationText (\$notificationText . \"\\E2\\9D\\8C \\F0\\9F\\93\\A1, STARLINK is down\\0D\\0A\\0D\\0A\")\n\
         }\n\
         :if (\$statusTextMAGTICOM = \"up\") do={\n\
-          :set notificationText (\$notificationText . \"\\E2\\9C\\85 MAGTICOM is UP\\0D\\0A\")\n\
+          :set notificationText (\$notificationText . \"\\E2\\9C\\85 \\F0\\9F\\93\\B6, MAGTICOM is UP\\0D\\0A\\0D\\0A\")\n\
         } else={\n\
-          :set notificationText (\$notificationText . \"\\E2\\9D\\8C MAGTICOM is down\\0D\\0A\")\n\
+          :set notificationText (\$notificationText . \"\\E2\\9D\\8C \\F0\\9F\\93\\B6, MAGTICOM is down\\0D\\0A\\0D\\0A\")\n\
         }\n\
 \n\
         :local notificationBody [:serialize to=json value={\"chat_id\"=-1005849742705; text=\"\$notificationText\"}]\n\

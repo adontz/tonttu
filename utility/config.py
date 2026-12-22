@@ -28,6 +28,7 @@ class ConfigJsonLanPort:
 class ConfigJsonWanPort:
     type: Literal["WAN"]
     name: Annotated[str, Field(pattern=WAN_NAME_PATTERN)]
+    icon_utf8: Annotated[str, Field(min_length=1)]
     upload_speed: Annotated[int, Field(ge=1)]  # Mbit/s
     download_speed: Annotated[int, Field(ge=1)]  # Mbit/s
     mode: Optional[str] = None
@@ -68,6 +69,8 @@ class ConfigJsonTelegram:
 @dataclass
 class ConfigJson:
     identity: Annotated[str, Field(pattern=IDENTITY_PATTERN)]
+    status_up_utf8: Annotated[str, Field(min_length=1)]
+    status_down_utf8: Annotated[str, Field(min_length=1)]
     vlans: dict[str, ConfigJsonVLAN]
     ports: dict[str, Annotated[Union[ConfigJsonLanPort, ConfigJsonWanPort], Field(discriminator="type")]]
     ipfix: Optional[ConfigJsonIpfix] = None
@@ -99,6 +102,7 @@ class ConfigDataWanPort:
     port: str
     mode: str
     name: str
+    icon_utf8: str
     upload_speed: int
     download_speed: int
     health_check_target: IPv4Address
@@ -124,6 +128,8 @@ class ConfigDataTelegram:
 @dataclass
 class ConfigData:
     identity: str
+    status_up_utf8: str
+    status_down_utf8: str
     vlans: dict[str, ConfigDataVLAN]
     lan_ports: dict[str, ConfigDataLanPort]
     wan_ports: dict[str, ConfigDataWanPort]
@@ -180,6 +186,7 @@ def load_config(path: str) -> ConfigData:
                 port_name,
                 port_json.mode,
                 port_json.name,
+                port_json.icon_utf8,
                 port_json.upload_speed,
                 port_json.download_speed,
                 port_json.health_check_target,
@@ -194,4 +201,14 @@ def load_config(path: str) -> ConfigData:
     ipfix = ConfigDataIpfix(config_json.ipfix.address, config_json.ipfix.port) if config_json.ipfix else None
     telegram = ConfigDataTelegram(config_json.telegram.username, config_json.telegram.api_token, config_json.telegram.chat_id) if config_json.telegram else None
 
-    return ConfigData(config_json.identity, vlans, lan_ports, wan_ports, uplinks, ipfix, telegram)
+    return ConfigData(
+        config_json.identity,
+        config_json.status_up_utf8,
+        config_json.status_down_utf8,
+        vlans,
+        lan_ports,
+        wan_ports,
+        uplinks,
+        ipfix,
+        telegram,
+    )

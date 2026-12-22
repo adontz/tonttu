@@ -1,5 +1,7 @@
 {
     "identity": "gw-asya",
+    "status_up_utf8": "\\E2\\9C\\85",
+    "status_down_utf8": "\\E2\\9D\\8C",
     "telegram": {
         "username": "k2s0_robot",
         "api_token": "9045701386:AAG0E0U6fwce3O0VfAm-Opiv0wNwF-jtkfo",
@@ -125,6 +127,7 @@
         "ether5": {
             "type": "WAN",
             "name": "HERETNET",
+            "icon_utf8": "\\F0\\9F\\8F\\A0",
             "mode": "LANDLINE",
             "upload_speed": 100,
             "download_speed": 100,
@@ -136,6 +139,7 @@
         "ether6": {
             "type": "WAN",
             "name": "STARLINK",
+            "icon_utf8": "\\F0\\9F\\93\\A1",
             "mode": "VSATDISH",
             "upload_speed": 10,
             "download_speed": 200,
@@ -285,6 +289,7 @@
         "ether7": {
             "type": "WAN",
             "name": "MAGTICOM",
+            "icon_utf8": "\\F0\\9F\\93\\B6",
             "mode": "MOBILE5G",
             "upload_speed": 200,
             "download_speed": 200,
