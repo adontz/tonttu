@@ -133,8 +133,8 @@
             "download_speed": 100,
             "health_check_target": "51.158.1.21",
             "health_check_interval": 5,
-            "dst_domains": [],
-            "dst_addresses": []
+            "forced_destination_domain_names": [],
+            "forced_destination_ipv4_networks": []
         },
         "ether6": {
             "type": "WAN",
@@ -145,10 +145,10 @@
             "download_speed": 200,
             "health_check_target": "108.61.210.117",
             "health_check_interval": 5,
-            "local_networks": [
+            "static_management_routes": [
                 "192.168.100.1/32"
             ],
-            "dst_domains": [
+            "forced_destination_domain_names": [
                 "1a-1791.com",
                 "adjaranet.com",
                 "aiv-cdn.net",
@@ -284,7 +284,7 @@
                 "youtubei.googleapis.com",
                 "ytimg.com"
             ],
-            "dst_addresses": []
+            "forced_destination_ipv4_networks": []
         },
         "ether7": {
             "type": "WAN",

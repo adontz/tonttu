@@ -93,142 +93,151 @@ set allow-remote-requests=yes servers=1.1.1.3,1.0.0.3;
 
 /ip dns static
 
-add type=FWD name=1a-1791.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=adjaranet.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=aiv-cdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=aiv-delivery.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=almalinux.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=amazonvideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=android.clients.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=api.snapcraft.io match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=appldnld.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=archive.mozilla.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=archive.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=assets1.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=assets2.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=bamgrid.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=bilibili.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=bilivideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=cbsaavideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=cbsivideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=cdn.redhat.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=cdninstagram.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=centos.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=crunchyroll.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=d4c.nintendo.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dailymotion.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dazn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=deb.debian.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=delivery.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=disney-plus.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=disneyplus.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=disneystreaming.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dl.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dl.l.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dl.playstation.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dlassets.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dmcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=do.dsp.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=download-installer.cdn.mozilla.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=download.epicgames.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=download.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=download.mozilla.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=dssott.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=emdl.ws.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=epicgames-download1.akamaized.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=fastly-download.epicgames.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=fbcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=fbsbx.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=fedoraproject.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=flathub.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=gdmf.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=googlevideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=gvt1.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=hbomax.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=hbomaxcdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=hulu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=huluim.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=hulustream.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=iosapps.itunes.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=iq.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=iqiyi.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=ivi.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=jtvnw.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=kick.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=kinopoisk.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=kion.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=max.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=mesu.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=miui.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=more.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=mubi.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=myvideo.ge match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=netflix.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=netflix.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=nflxext.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=nflximg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=nflximg.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=nflxso.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=nflxvideo.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=officecdn.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=okko.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=oscdn.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=ospserver.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=osrecovery.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=osxapps.itunes.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=ota.googlezip.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=paramountplus.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=peacocktv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=play.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=plex.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=pluto.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=ports.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=premier.one match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=primevideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=pv-cdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=rockylinux.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=rumble.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=rutube.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=security.debian.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=security.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=snapcraftcontent.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=start.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=steamcontent.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=steampipe.akamaized.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=swcdn.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=swdist.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=swdownload.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=swscan.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=tiktok.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=tiktokcdn-us.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=tiktokcdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=tiktokv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=ttvnw.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=tubi.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=tubitv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=tv.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=twimg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=twitch.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=twitchcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=twitchsvc.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=update.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=update.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=updates-http.cdn-apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=updates.cdn-apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=vimeo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=vimeocdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=vkvideo.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=windowsupdate.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=windowsupdate.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=wink.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=youku.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=youtu.be match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=youtube-nocookie.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=youtube.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=youtubei.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
-add type=FWD name=ytimg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_DST_STARLINK comment="WAN_DST_STARLINK"
+add type=FWD name=1a-1791.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=adjaranet.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=aiv-cdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=aiv-delivery.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=almalinux.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=amazonvideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=android.clients.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=api.snapcraft.io match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=appldnld.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=archive.mozilla.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=archive.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=assets1.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=assets2.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=bamgrid.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=bilibili.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=bilivideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=cbsaavideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=cbsivideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=cdn.redhat.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=cdninstagram.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=centos.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=crunchyroll.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=d4c.nintendo.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dailymotion.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dazn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=deb.debian.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=delivery.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=disney-plus.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=disneyplus.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=disneystreaming.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dl.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dl.l.google.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dl.playstation.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dlassets.xboxlive.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dmcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=do.dsp.mp.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=download-installer.cdn.mozilla.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=download.epicgames.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=download.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=download.mozilla.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=dssott.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=emdl.ws.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=epicgames-download1.akamaized.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=fastly-download.epicgames.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=fbcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=fbsbx.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=fedoraproject.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=flathub.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=gdmf.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=googlevideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=gvt1.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=hbomax.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=hbomaxcdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=hulu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=huluim.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=hulustream.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=iosapps.itunes.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=iq.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=iqiyi.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=ivi.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=jtvnw.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=kick.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=kinopoisk.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=kion.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=max.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=mesu.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=miui.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=more.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=mubi.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=myvideo.ge match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=netflix.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=netflix.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=nflxext.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=nflximg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=nflximg.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=nflxso.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=nflxvideo.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=officecdn.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=okko.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=oscdn.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=ospserver.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=osrecovery.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=osxapps.itunes.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=ota.googlezip.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=paramountplus.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=peacocktv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=play.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=plex.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=pluto.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=ports.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=premier.one match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=primevideo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=pv-cdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=rockylinux.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=rumble.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=rutube.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=security.debian.org match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=security.ubuntu.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=snapcraftcontent.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=start.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=steamcontent.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=steampipe.akamaized.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=swcdn.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=swdist.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=swdownload.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=swscan.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=tiktok.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=tiktokcdn-us.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=tiktokcdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=tiktokv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=ttvnw.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=tubi.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=tubitv.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=tv.apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=twimg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=twitch.tv match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=twitchcdn.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=twitchsvc.net match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=update.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=update.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=updates-http.cdn-apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=updates.cdn-apple.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=vimeo.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=vimeocdn.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=vkvideo.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=windowsupdate.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=windowsupdate.microsoft.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=wink.ru match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=youku.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=youtu.be match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=youtube-nocookie.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=youtube.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=youtubei.googleapis.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
+add type=FWD name=ytimg.com match-subdomain=yes forward-to=1.1.1.3 address-list=WAN_FORCED_STARLINK comment="WAN_FORCED_STARLINK"
 
 /ip firewall address-list
+
+add address=240.0.0.0/4 list=SPECIAL
+add address=0.0.0.0/8 list=SPECIAL
+add address=10.0.0.0/8 list=SPECIAL
+add address=127.0.0.0/8 list=SPECIAL
+add address=100.64.0.0/10 list=SPECIAL
+add address=172.16.0.0/12 list=SPECIAL
+add address=169.254.0.0/16 list=SPECIAL
+add address=192.168.0.0/16 list=SPECIAL
 
 add address=172.22.10.0/24 list=LAN
 add address=172.22.200.0/24 list=LAN
@@ -277,6 +286,7 @@ add chain=forward action=accept  connection-state=established,related,untracked
 add chain=forward action=drop    connection-state=new src-address-list=UPLINK_ISOLATED comment="UPLINK_ISOLATED"
 add chain=forward action=drop    connection-state=invalid
 add chain=forward action=accept  in-interface=vlan10
+add chain=forward action=drop    connection-state=new in-interface-list=LAN out-interface-list=WAN dst-address-list=SPECIAL
 add chain=forward action=drop    connection-state=new in-interface-list=LAN out-interface-list=LAN
 add chain=forward action=drop    connection-state=new connection-nat-state=!dstnat in-interface-list=WAN
 add chain=forward action=accept  in-interface-list=LAN out-interface-list=WAN
@@ -292,22 +302,23 @@ add chain=prerouting action=mark-connection in-interface=ether7 src-address-list
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=51.158.1.21/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET-DIRECT" disabled=no
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=108.61.210.117/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT" disabled=no
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address=141.95.207.211/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-MAGTICOM-DIRECT" disabled=no
+add chain=prerouting action=mark-connection in-interface=vlan10 dst-address=192.168.100.1/32 connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK-DIRECT" comment="STATIC-RT-STARLINK"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_FORCED_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_FORCED_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_FORCED_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_FORCED_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_FORCED_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_FORCED_HERETNET connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" disabled=no comment="UPLINK-HERETNET-UP-STARLINK-dn"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_FORCED_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_FORCED_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_FORCED_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
-add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_DST_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_BALANCED dst-address-list=WAN_FORCED_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_LANDLINE dst-address-list=WAN_FORCED_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
+add chain=prerouting action=mark-connection in-interface-list=LAN src-address-list=UPLINK_VSATDISH dst-address-list=WAN_FORCED_STARLINK connection-state=new connection-mark=no-mark new-connection-mark="CM-STARLINK" disabled=yes comment="UPLINK-HERETNET-dn-STARLINK-UP"
 
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" per-connection-classifier=both-addresses:4/0 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
 add chain=prerouting action=mark-connection in-interface-list=LAN dst-address-type=!local src-address-list=UPLINK_BALANCED dst-address-list=!LAN connection-state=new connection-mark=no-mark new-connection-mark="CM-HERETNET" per-connection-classifier=both-addresses:4/1 disabled=yes comment="UPLINK-HERETNET-UP-STARLINK-UP"
@@ -414,6 +425,7 @@ add dst-address=51.158.1.21/32 gateway=ether5 comment="RT-HERETNET-health-check"
 add dst-address=51.158.1.21/32 blackhole distance=250 comment="BLACKHOLE-RT-HERETNET-health-check"
 add dst-address=108.61.210.117/32 gateway=ether6 comment="RT-STARLINK-health-check"
 add dst-address=108.61.210.117/32 blackhole distance=250 comment="BLACKHOLE-RT-STARLINK-health-check"
+add dst-address=192.168.100.1/32 gateway=ether6 routing-table=RM-STARLINK-DIRECT comment="STATIC-RT-STARLINK-direct"
 add dst-address=141.95.207.211/32 gateway=ether7 comment="RT-MAGTICOM-health-check"
 add dst-address=141.95.207.211/32 blackhole distance=250 comment="BLACKHOLE-RT-MAGTICOM-health-check"
 add dst-address=0.0.0.0/0 gateway=ether5 distance=1 routing-table=main comment="RT-HERETNET-main" disabled=no
@@ -554,9 +566,13 @@ add address=1.bg.pool.ntp.org
 add address=2.bg.pool.ntp.org
 add address=3.bg.pool.ntp.org
 
+/ppp secret
+
+add name=telegram-bot password="9045701386:AAG0E0U6fwce3O0VfAm-Opiv0wNwF-jtkfo" comment="-1005849742705" disabled=yes
+
 /system script
 
-add name=wan-health-check policy=read,write,policy,test source="\n\
+add name=wan-health-check policy=read,write,policy,test,sensitive source="\n\
     :global prevWanStatusText\n\
     :global nextWanStatusCounter\n\
     :global nextWanStatusLastTime\n\
@@ -718,12 +734,16 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
           :set notificationText (\$notificationText . \"\\E2\\9D\\8C \\F0\\9F\\93\\B6, MAGTICOM is down\\0D\\0A\\0D\\0A\")\n\
         }\n\
 \n\
-        :local notificationBody [:serialize to=json value={\"chat_id\"=-1005849742705; text=\"\$notificationText\"}]\n\
+        :local telegramPppAccountId [/ppp secret find name=\"telegram-bot\"]\n\
+        :local telegramBotToken [/ppp secret get \$telegramPppAccountId password]\n\
+        :local telegramChatId   [/ppp secret get \$telegramPppAccountId comment]\n\
+        :local notificationBody [:serialize to=json value={\"chat_id\"=\$telegramChatId; text=\"\$notificationText\"}]\n\
 \n\
-        /tool fetch url=\"https://api.telegram.org/bot9045701386:AAG0E0U6fwce3O0VfAm-Opiv0wNwF-jtkfo/sendMessage\" \\\n\
+        /tool fetch url=(\"https://api.telegram.org/bot\" . \$telegramBotToken . \"/sendMessage\") \\\n\
             http-method=post \\\n\
             http-header-field=\"Content-Type: application/json\" \\\n\
             http-data=\$notificationBody \\\n\
+            idle-timeout=1s \\\n\
             output=none\n\
       }\n\
     }\n\
@@ -733,6 +753,6 @@ add name=wan-health-check policy=read,write,policy,test source="\n\
 
 /system scheduler
 
-add name=wan-health-check interval=5s on-event="/system script run wan-health-check" policy=read,write,policy,test
+add name=wan-health-check interval=5s on-event="/system script run wan-health-check" policy=read,write,policy,test,sensitive
 
 /interface bridge set brlan vlan-filtering=yes
