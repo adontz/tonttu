@@ -21,6 +21,10 @@
   :if ([:len [/interface find where name="ether7"]] = 0) do={ :delay 1s }
 }
 
+/interface ethernet
+
+set sfp-sfpplus1 auto-negotiation=yes advertise=1G-baseT-half,1G-baseT-full,1G-baseX
+
 /interface bridge
 
 add name=brlan vlan-filtering=no frame-types=admit-only-vlan-tagged
